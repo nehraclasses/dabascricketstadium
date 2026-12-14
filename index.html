@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dabas Cricket Stadium & Academy | Hapur–Modinagar Road</title>
+  <meta name="description" content="Dabas Cricket Stadium & Academy managed by Sagar Chaudhary. 65m+ boundary, 2 turf pitches, 2 practice nets on Hapur-Modinagar Road near Bhojpur Toll Plaza (DME)." />
+  
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp English & Hindi typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            stadium: {
+              dark: '#0b1116',
+              card: '#131c24',
+              border: '#1f2e3b',
+              emerald: '#10b981',
+              turf: '#059669',
+              gold: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    /* Hide scrollbar for horizontal nav bar on smaller screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom subtle turf pattern */
+    .turf-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(16, 185, 129, 0.06) 0px,
+        rgba(16, 185, 129, 0.06) 24px,
+        transparent 24px,
+        transparent 48px
+      );
+    }
+
+    /* Interactive SVG Hotspot Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.85; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    .hotspot-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+
+    /* Smooth card elevation */
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Cricket Game Canvas Styling */
+    #cricketGameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-stadium-dark dark:text-slate-100 transition-colors duration-300 pb-20 md:pb-0">
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR (ALL TABS + EN/HI & DARK/LIGHT TOGGLES)
+       ========================================================= -->
+  <header class="sticky top-0 z-50 glass-nav bg-white/95 dark:bg-stadium-dark/95 border-b border-slate-200/80 dark:border-stadium-border shadow-sm">
+    <!-- Top Bar: Brand + Controls -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      
+      <!-- Brand Logo (Uses uploaded logo.jpg with Generated Crest Fallback) -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-amber-500/80 shadow-md shadow-amber-500/20 bg-slate-950 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+          <img
+            src="logo.jpg"
+            onerror="handleFallbackGraphic(this, 'logo')"
+            alt="Dabas Cricket Stadium Official Crest"
+            class="w-full h-full object-cover rounded-full"
+          />
+        </div>
+        <div>
+          <span class="block font-extrabold text-sm sm:text-lg tracking-tight leading-none text-slate-900 dark:text-white" data-i18n="brandName">
+            DABAS CRICKET STADIUM
+          </span>
+          <span class="block text-[11px] sm:text-xs font-medium text-emerald-700 dark:text-emerald-400 mt-0.5" data-i18n="brandSub">
+            Hapur–Modinagar Road • Est. 2024
+          </span>
+        </div>
+      </a>
+
+      <!-- Right Controls: EN/HI Toggle, Dark/Light Theme Toggle & Book CTA -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- English / Hindi Toggle -->
+        <button
+          type="button"
+          id="langToggleBtn"
+          aria-label="Toggle Language English or Hindi"
+          class="inline-flex items-center p-1 rounded-full bg-slate-100 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border text-xs font-extrabold cursor-pointer shadow-inner"
+        >
+          <span id="langEnBadge" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white transition-all">EN</span>
+          <span id="langHiBadge" class="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 transition-all">हिंदी</span>
+        </button>
+
+        <!-- Daylight / Dark Stadium Mode Toggle -->
+        <button
+          type="button"
+          id="themeToggleBtn"
+          aria-label="Toggle Daylight or Dark Stadium Theme"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border flex items-center justify-center text-slate-700 dark:text-amber-400 hover:border-emerald-500 transition-colors cursor-pointer"
+        >
+          <span id="moonIcon" class="text-base">🌙</span>
+          <span id="sunIcon" class="hidden text-base">☀️</span>
+        </button>
+
+        <a
+          href="#booking"
+          class="inline-flex items-center px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition-all"
+          data-i18n="navBookBtn"
+        >
+          Book Slot
+        </a>
+      </div>
+    </div>
+
+    <!-- Full Navigation Tabs Bar (All Sections Accessible on Desktop & Mobile) -->
+    <div class="bg-slate-100/90 dark:bg-stadium-card/90 border-t border-slate-200/70 dark:border-stadium-border">
+      <nav aria-label="Primary Sections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center lg:justify-between gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-200">
+        <a href="#top" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navHome">🏠 Home</a>
+        <a href="#matches" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navMatches">🔴 CricHeroes</a>
+        <a href="#owner" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navOwner">🤝 Owner</a>
+        <a href="#superover" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navGame">🏏 Play Game</a>
+        <a href="#blueprint" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navGround">🗺️ Ground Map</a>
+        <a href="#packages" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navPricing">💰 Slots & Pricing</a>
+        <a href="#facilities" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navFacilities">🏟️ Facilities</a>
+        <a href="#booking" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navBookingTab">📅 Book Now</a>
+        <a href="#media" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navMedia">📸 Gallery & Live</a>
+        <a href="#location" class="shrink-0 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors" data-i18n="navLocation">📍 Location</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION
+       ========================================================= -->
+  <section id="top" class="relative overflow-hidden turf-stripes pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-slate-200/70 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-amber-400 border border-amber-500/50 shadow-sm">
+              <img
+                src="logo.jpg"
+                onerror="handleFallbackGraphic(this, 'logo')"
+                alt="Official Crest"
+                class="w-4 h-4 rounded-full object-cover border border-amber-400/60"
+              />
+              <span data-i18n="heroOfficialCrest">Official Ground #782575</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800" data-i18n="heroBadgeDay">
+              ☀️ Daytime Matches & Academy
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800" data-i18n="heroOwnerBadge">
+              Owner: Sagar Chaudhary
+            </span>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200/80 dark:bg-stadium-card text-slate-800 dark:text-slate-200">
+              ⭐ 4.7/5 Rating
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight leading-[1.12] text-slate-900 dark:text-white" data-i18n="heroTitle">
+            Premier Cricket Ground & Academy on Hapur–Modinagar Road
+          </h1>
+
+          <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDesc">
+            Experience professional daytime cricket near Bhojpur Toll Plaza (Delhi–Meerut Expressway). Featuring a 65+ meter boundary, 2 prepared center turf pitches, and 2 dedicated practice nets for Leather & Tennis ball matches.
+          </p>
+
+          <!-- Key Ground Metrics Strip + Live Visitor Counter -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
+            <div class="p-3 rounded-2xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-sm">
+              <div class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400">65m+</div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="statBoundary">Full Boundary</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-sm">
+              <div class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400" data-i18n="statPitchesVal">2 Pitches</div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="statPitches">Center Wickets</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-sm">
+              <div class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400" data-i18n="statNetsVal">2 Nets</div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="statNets">Practice Lanes</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-sm">
+              <div class="text-lg sm:text-xl font-black text-amber-600 dark:text-amber-400">₹2,000</div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="statPrice">T20 Leather/Team</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 shadow-sm">
+              <div class="flex items-center gap-1.5 text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span id="heroVisitorCount">1,482</span>
+              </div>
+              <div class="text-[11px] font-bold text-emerald-800 dark:text-emerald-400 mt-0.5" data-i18n="statVisitors">Stadium Visitors</div>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
+            <a
+              href="#booking"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition-all"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="heroBtnBook">Book Match / Academy</span>
+            </a>
+
+            <a
+              href="#superover"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-md transition-all"
+            >
+              <span>🏏</span>
+              <span data-i18n="heroBtnPlay">Play Super Over Game</span>
+            </a>
+
+            <a
+              href="#matches"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-stadium-card hover:border-emerald-500 text-slate-900 dark:text-white border border-slate-300 dark:border-stadium-border font-extrabold text-sm sm:text-base shadow-sm transition-all"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+              <span data-i18n="heroBtnCricHeroes">Live & Recent Scores</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Card: Uses Uploaded Photo IMG_20261129_131538.jpg with Generated Stadium Outfield Fallback -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-white dark:border-stadium-border shadow-2xl bg-slate-900">
+            <img
+              src="IMG_20261129_131538.jpg"
+              onerror="handleFallbackGraphic(this, 'stadium')"
+              alt="Dabas Cricket Stadium Outfield & Modinagar Legendary League Champions"
+              class="w-full h-[350px] sm:h-[420px] object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+
+            <!-- Floating Info Overlay inside Hero Card -->
+            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-lg bg-emerald-600/95 text-xs font-bold uppercase tracking-wider" data-i18n="heroCardTag">
+                  Leather & Tennis Ball Ground
+                </span>
+                <a
+                  href="https://www.instagram.com/dabas_cricket_stadium/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-amber-300 hover:underline flex items-center gap-1"
+                >
+                  <span>@dabas_cricket_stadium</span>
+                  <span>↗</span>
+                </a>
+              </div>
+              <p class="text-sm sm:text-base font-bold leading-snug" data-i18n="heroCardLoc">
+                Near Bhojpur Toll Plaza (DME), Machhri Marg, Hapur–Modinagar Road, Khanjarpur
+              </p>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300 pt-1 border-t border-white/15">
+                <span>✓ <span data-i18n="heroCardFeat1">Boundary Nets</span></span>
+                <span>✓ <span data-i18n="heroCardFeat2">Dugouts & PA System</span></span>
+                <span>✓ <span data-i18n="heroCardFeat3">Free Parking</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CRICHEROES LIVE, UPCOMING & RECENT MATCHES & TOURNAMENTS (#matches)
+       ========================================================= -->
+  <section id="matches" class="py-12 sm:py-16 bg-slate-100/80 dark:bg-stadium-card/40 border-b border-slate-200 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Top CricHeroes Ground Header & Live Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 text-white p-6 sm:p-8 border border-amber-500/30 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex items-start sm:items-center gap-4">
+          <img
+            src="logo.jpg"
+            onerror="handleFallbackGraphic(this, 'logo')"
+            alt="Dabas Cricket Stadium Crest"
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-amber-400 shadow-lg shrink-0"
+          />
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-red-600/90 text-white">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                <span data-i18n="chLiveBadge">CricHeroes Official Ground Hub</span>
+              </span>
+              <span class="text-xs font-bold text-amber-300">Ground ID: #782575 • Modinagar</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white" data-i18n="chSectionTitle">
+              Ongoing, Upcoming & Recent Tournaments & Matches
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl" data-i18n="chSectionDesc">
+              Track ongoing leagues, upcoming fixtures, live ball-by-ball scorecards, and verified match results hosted at Dabas Cricket Stadium directly from CricHeroes.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+          <a
+            href="https://cricheroes.com/cricket-ground-detail/782575/modinagar/dabas-cricket-stadium"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all"
+          >
+            <span>📊</span>
+            <span data-i18n="chCtaLiveBanner">Open Live Ground Feed on CricHeroes ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Tabs Bar (Tournaments + Matches by Status) -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="chFilterTabs">
+          <button type="button" data-ch-filter="all" class="ch-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-md cursor-pointer transition-all" data-i18n="chTabAll">
+            All (12)
+          </button>
+          <button type="button" data-ch-filter="tournaments" class="ch-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white dark:bg-stadium-card text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-stadium-border hover:border-emerald-500 cursor-pointer transition-all" data-i18n="chTabTournaments">
+            🏆 Tournaments (4)
+          </button>
+          <button type="button" data-ch-filter="live" class="ch-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white dark:bg-stadium-card text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-stadium-border hover:border-emerald-500 cursor-pointer transition-all" data-i18n="chTabLive">
+            🔴 Ongoing / Live (2)
+          </button>
+          <button type="button" data-ch-filter="upcoming" class="ch-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white dark:bg-stadium-card text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-stadium-border hover:border-emerald-500 cursor-pointer transition-all" data-i18n="chTabUpcoming">
+            🗓️ Upcoming (3)
+          </button>
+          <button type="button" data-ch-filter="recent" class="ch-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white dark:bg-stadium-card text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-stadium-border hover:border-emerald-500 cursor-pointer transition-all" data-i18n="chTabRecent">
+            ✅ Recent Results (7)
+          </button>
+        </div>
+
+        <a
+          href="https://cricheroes.com/cricket-ground-detail/782575/modinagar/dabas-cricket-stadium"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+          data-i18n="chFullScheduleLink"
+        >
+          View Complete Ground History on CricHeroes ↗
+        </a>
+      </div>
+
+      <!-- Dynamic CricHeroes Tournaments & Match Cards Grid -->
+      <div id="chMatchesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS with full English & Hindi translations -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MEET THE OWNER SECTION (SAGAR CHAUDHARY)
+       ========================================================= -->
+  <section id="owner" class="py-12 sm:py-16 bg-white dark:bg-stadium-card/60 border-b border-slate-200 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border border-slate-800 shadow-2xl overflow-hidden">
+        <div class="grid lg:grid-cols-12 items-center">
+          
+          <!-- Owner Portrait Frame (Uses uploaded sagar.jpg centered & zoomed in) -->
+          <div class="lg:col-span-5 relative h-full min-h-[380px] sm:min-h-[450px] bg-emerald-950 overflow-hidden">
+            <img
+              src="sagar.jpg"
+              onerror="handleFallbackGraphic(this, 'owner')"
+              alt="Sagar Chaudhary - Owner of Dabas Cricket Stadium & Academy"
+              class="w-full h-full object-cover object-center scale-110 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+
+            <!-- Owner Badge on Photo -->
+            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 flex items-center justify-between gap-2">
+              <div class="px-3.5 py-2 rounded-2xl bg-slate-950/90 backdrop-blur border border-amber-400/40">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400" data-i18n="ownerRoleTag">Founder & Owner</p>
+                <p class="text-base sm:text-lg font-black text-white">Sagar Chaudhary</p>
+                <p class="text-[11px] text-slate-300" data-i18n="ownerSubTag">Dabas Cricket Stadium & Academy</p>
+              </div>
+              <div class="w-12 h-12 rounded-full border-2 border-amber-400 overflow-hidden bg-slate-950 shadow-lg shrink-0">
+                <img
+                  src="logo.jpg"
+                  onerror="handleFallbackGraphic(this, 'logo')"
+                  alt="Dabas Cricket Stadium Emblem"
+                  class="w-full h-full object-cover rounded-full"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Owner Message & Direct Contact Column -->
+          <div class="lg:col-span-7 p-6 sm:p-10 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+              <span>🤝</span>
+              <span data-i18n="ownerSectionKicker">Meet The Stadium Owner</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-snug" data-i18n="ownerHeading">
+              Welcome to Dabas Cricket Stadium — Sagar Chaudhary
+            </h2>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="ownerBio">
+              “Our vision on Hapur–Modinagar Road is to give local cricketers, corporate teams, and young academy talent an authentic stadium atmosphere—complete with true center turf wickets, a 65+ meter boundary, well-maintained practice nets, and smooth tournament organization. Whether you are booking an individual T20 match or hosting a multi-team league, we ensure top-tier hospitality on and off the field.”
+            </p>
+
+            <!-- Owner Credentials & Quick Contact -->
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-xs text-slate-400 font-semibold" data-i18n="ownerDirectPhoneLbl">Direct Booking & Tournament Desk</div>
+                <a href="tel:+918700117345" class="text-base font-black text-emerald-400 hover:underline mt-0.5 block">
+                  +91 87001 17345
+                </a>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-xs text-slate-400 font-semibold" data-i18n="ownerDirectEmailLbl">Official Email</div>
+                <a href="mailto:chaudharysagar865@gmail.com" class="text-sm sm:text-base font-bold text-amber-300 hover:underline mt-0.5 block break-all">
+                  chaudharysagar865@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href="https://wa.me/918700117345?text=Hello%20Sagar%20Chaudhary%2C%20I%20would%20like%20to%20enquire%20about%20Dabas%20Cricket%20Stadium."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all"
+              >
+                <span>💬</span>
+                <span data-i18n="ownerBtnWa">Chat with Sagar Chaudhary on WhatsApp</span>
+              </a>
+              <a
+                href="#booking"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition-all"
+                data-i18n="ownerBtnSlot"
+              >
+                Reserve a Pitch Slot →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE MINI-GAME: DABAS SUPER OVER CHALLENGE
+       ========================================================= -->
+  <section id="superover" class="py-12 sm:py-16 bg-slate-50 dark:bg-stadium-dark border-b border-slate-200 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400" data-i18n="gameKicker">
+            🏏 Interactive Pitch Mini-Game
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white" data-i18n="gameTitle">
+            Dabas Super Over Challenge
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl" data-i18n="gameSub">
+            Step onto Dabas Cricket Stadium’s center pitch! Time your shot as the leather ball enters the hitting zone to clear the 65m+ boundary in 6 balls.
+          </p>
+        </div>
+
+        <!-- Scoreboard Pills -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="px-4 py-2 rounded-2xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-sm text-center">
+            <span class="block text-[10px] font-bold uppercase text-slate-400" data-i18n="gameRunsLbl">Runs / Wkts</span>
+            <span id="gameScoreDisplay" class="text-lg font-black text-emerald-600 dark:text-emerald-400">0 / 0</span>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-sm text-center">
+            <span class="block text-[10px] font-bold uppercase text-slate-400" data-i18n="gameBallsLbl">Balls Left</span>
+            <span id="gameBallsDisplay" class="text-lg font-black text-slate-900 dark:text-white">6</span>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 shadow-sm text-center">
+            <span class="block text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400" data-i18n="gameBestLbl">Stadium Best</span>
+            <span id="gameBestDisplay" class="text-lg font-black text-amber-600 dark:text-amber-400">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Arena Card -->
+      <div class="rounded-3xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-xl overflow-hidden">
+        <!-- Top Commentary Ticker -->
+        <div class="px-4 sm:px-6 py-3 bg-slate-900 text-white flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-300">
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] uppercase">LIVE</span>
+            <span id="gameCommentary">Click "Bowl Delivery" or press SPACE to face the first ball!</span>
+          </div>
+          <button
+            type="button"
+            id="gameSoundToggle"
+            class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer shrink-0"
+          >
+            🔊 SFX
+          </button>
+        </div>
+
+        <!-- Responsive Interactive Game Canvas Container -->
+        <div id="gameCanvasWrapper" class="relative w-full h-[290px] sm:h-[360px] bg-emerald-900 select-none overflow-hidden">
+          <canvas id="cricketGameCanvas"></canvas>
+
+          <!-- Ball-by-ball Over Strip Overlay -->
+          <div class="absolute top-3 left-3 sm:left-5 flex items-center gap-1.5 bg-slate-950/75 backdrop-blur px-3 py-1.5 rounded-full border border-white/15">
+            <span class="text-[11px] font-bold text-slate-300 mr-1" data-i18n="gameOverLbl">OVER:</span>
+            <div id="overBallsStrip" class="flex items-center gap-1.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-slate-400 flex items-center justify-center">•</span>
+              <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-slate-400 flex items-center justify-center">•</span>
+              <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-slate-400 flex items-center justify-center">•</span>
+              <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-slate-400 flex items-center justify-center">•</span>
+              <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-slate-400 flex items-center justify-center">•</span>
+              <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-slate-400 flex items-center justify-center">•</span>
+            </div>
+          </div>
+
+          <!-- Shot Type Selector Pill -->
+          <div class="absolute top-3 right-3 sm:right-5 flex items-center gap-1 bg-slate-950/80 backdrop-blur p-1 rounded-xl border border-white/15">
+            <button type="button" id="shotNormalBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-600 text-white cursor-pointer" data-i18n="shotClassic">Classic Drive</button>
+            <button type="button" id="shotLoftBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-slate-300 hover:text-white cursor-pointer" data-i18n="shotLoft">Lofted Power</button>
+          </div>
+        </div>
+
+        <!-- Game Controls Outside Canvas (Bottom Center Row) -->
+        <div class="p-4 sm:p-5 bg-slate-100 dark:bg-slate-900/90 border-t border-slate-200 dark:border-stadium-border flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            id="bowlBtn"
+            class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 active:scale-95 transition-all cursor-pointer"
+            data-i18n="gameBtnBowl"
+          >
+            ⚾ Bowl Delivery
+          </button>
+
+          <button
+            type="button"
+            id="swingBtn"
+            class="px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"
+            data-i18n="gameBtnHit"
+          >
+            🏏 SWING BAT!
+          </button>
+
+          <button
+            type="button"
+            id="resetGameBtn"
+            class="px-4 py-3 rounded-2xl bg-white dark:bg-stadium-card hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-stadium-border font-bold text-sm transition-all cursor-pointer"
+            data-i18n="gameBtnReset"
+          >
+            ↺ New Super Over
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE GROUND & PITCH BLUEPRINT PANEL
+       ========================================================= -->
+  <section id="blueprint" class="py-14 sm:py-20 bg-white dark:bg-stadium-card/50 border-b border-slate-200/80 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Section Heading -->
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-i18n="bpKicker">
+          Interactive Stadium Layout
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white" data-i18n="bpTitle">
+          Explore Our 65m+ Ground & Pitch Blueprint
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300" data-i18n="bpSubtitle">
+          Tap any zone on the stadium map below to inspect our 2 center turf wickets, 2 practice nets, boundary perimeter, dugouts, and clubhouse facilities.
+        </p>
+      </div>
+
+      <!-- Interactive Diagram + Inspector Panel -->
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        
+        <!-- Left: Interactive SVG Top-Down Stadium Diagram -->
+        <div class="lg:col-span-7 rounded-3xl bg-emerald-950 p-4 sm:p-6 border border-emerald-800/70 shadow-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-emerald-300 font-semibold pb-3 border-b border-emerald-800/60">
+            <span data-i18n="bpMapHint">👆 Tap a pulsing hotspot to inspect specs</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-900 text-emerald-200">65+ Meters</span>
+          </div>
+
+          <div class="my-auto py-4">
+            <svg viewBox="0 0 600 400" class="w-full h-auto max-h-[370px] select-none" role="img" aria-label="Interactive Dabas Cricket Stadium Map">
+              <!-- Outer Ground Grass -->
+              <rect x="10" y="10" width="580" height="380" rx="28" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+              
+              <!-- Mowed Grass Stripes -->
+              <ellipse cx="300" cy="200" rx="235" ry="165" fill="#047857" />
+              <ellipse cx="300" cy="200" rx="185" ry="130" fill="#059669" />
+              <ellipse cx="300" cy="200" rx="135" ry="95" fill="#10b981" fill-opacity="0.45" />
+
+              <!-- 65m+ Boundary Rope -->
+              <ellipse cx="300" cy="200" rx="230" ry="160" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 6" />
+              
+              <!-- 30-Yard Inner Circle -->
+              <ellipse cx="300" cy="200" rx="115" ry="82" fill="none" stroke="#d1fae5" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.8" />
+
+              <!-- 2 Center Turf Pitches -->
+              <rect x="282" y="152" width="14" height="96" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="1.2" />
+              <rect x="304" y="152" width="14" height="96" rx="2" fill="#fcd34d" stroke="#b45309" stroke-width="1.2" />
+              <!-- Crease lines -->
+              <line x1="283" y1="164" x2="295" y2="164" stroke="#ffffff" stroke-width="1.2" />
+              <line x1="283" y1="236" x2="295" y2="236" stroke="#ffffff" stroke-width="1.2" />
+              <line x1="305" y1="164" x2="317" y2="164" stroke="#ffffff" stroke-width="1.2" />
+              <line x1="305" y1="236" x2="317" y2="236" stroke="#ffffff" stroke-width="1.2" />
+
+              <!-- 2 Practice Nets (Top Left Zone) -->
+              <g>
+                <rect x="34" y="34" width="96" height="58" rx="8" fill="#022c22" stroke="#34d399" stroke-width="1.5" />
+                <rect x="44" y="42" width="32" height="42" rx="2" fill="#fde68a" opacity="0.9" />
+                <rect x="86" y="42" width="32" height="42" rx="2" fill="#fde68a" opacity="0.9" />
+                <text x="82" y="106" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="700">2 PRACTICE NETS</text>
+              </g>
+
+              <!-- Dugouts & PA System (Bottom Center) -->
+              <g>
+                <rect x="195" y="366" width="95" height="18" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+                <rect x="310" y="366" width="95" height="18" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="300" y="360" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">TEAM DUGOUTS & PA SYSTEM</text>
+              </g>
+
+              <!-- Pavilion, Changing Rooms & Parking (Top Right Zone) -->
+              <g>
+                <rect x="464" y="34" width="102" height="58" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" />
+                <text x="515" y="60" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">PAVILION &</text>
+                <text x="515" y="74" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700">PARKING ZONE</text>
+              </g>
+
+              <!-- HOTSPOT 1: 2 Center Pitches -->
+              <g class="cursor-pointer hotspot-btn" data-spot="pitches" role="button" tabindex="0">
+                <circle cx="300" cy="200" r="20" fill="#f59e0b" opacity="0.35" class="hotspot-ring" />
+                <circle cx="300" cy="200" r="13" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
+                <text x="300" y="204" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">1</text>
+              </g>
+
+              <!-- HOTSPOT 2: 65m+ Boundary -->
+              <g class="cursor-pointer hotspot-btn" data-spot="boundary" role="button" tabindex="0">
+                <circle cx="495" cy="200" r="20" fill="#10b981" opacity="0.4" class="hotspot-ring" />
+                <circle cx="495" cy="200" r="13" fill="#10b981" stroke="#ffffff" stroke-width="2.5" />
+                <text x="495" y="204" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">2</text>
+              </g>
+
+              <!-- HOTSPOT 3: 2 Practice Nets -->
+              <g class="cursor-pointer hotspot-btn" data-spot="nets" role="button" tabindex="0">
+                <circle cx="82" cy="63" r="20" fill="#34d399" opacity="0.4" class="hotspot-ring" />
+                <circle cx="82" cy="63" r="13" fill="#059669" stroke="#ffffff" stroke-width="2.5" />
+                <text x="82" y="67" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">3</text>
+              </g>
+
+              <!-- HOTSPOT 4: Dugouts & Spectator Seating -->
+              <g class="cursor-pointer hotspot-btn" data-spot="dugouts" role="button" tabindex="0">
+                <circle cx="300" cy="372" r="19" fill="#f59e0b" opacity="0.4" class="hotspot-ring" />
+                <circle cx="300" cy="372" r="12" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="300" y="376" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">4</text>
+              </g>
+
+              <!-- HOTSPOT 5: Clubhouse, Parents Lounge & Parking -->
+              <g class="cursor-pointer hotspot-btn" data-spot="clubhouse" role="button" tabindex="0">
+                <circle cx="515" cy="63" r="20" fill="#3b82f6" opacity="0.4" class="hotspot-ring" />
+                <circle cx="515" cy="63" r="13" fill="#2563eb" stroke="#ffffff" stroke-width="2.5" />
+                <text x="515" y="67" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">5</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Quick Zone Selector Pills for Mobile Accessibility -->
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-emerald-800/60">
+            <button type="button" data-spot="pitches" class="spot-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition-all cursor-pointer" data-i18n="pillPitches">1. 2 Center Pitches</button>
+            <button type="button" data-spot="boundary" class="spot-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/90 text-emerald-100 hover:bg-emerald-800 transition-all cursor-pointer" data-i18n="pillBoundary">2. 65m+ Boundary</button>
+            <button type="button" data-spot="nets" class="spot-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/90 text-emerald-100 hover:bg-emerald-800 transition-all cursor-pointer" data-i18n="pillNets">3. 2 Practice Nets</button>
+            <button type="button" data-spot="dugouts" class="spot-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/90 text-emerald-100 hover:bg-emerald-800 transition-all cursor-pointer" data-i18n="pillDugouts">4. Dugouts & PA</button>
+            <button type="button" data-spot="clubhouse" class="spot-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/90 text-emerald-100 hover:bg-emerald-800 transition-all cursor-pointer" data-i18n="pillClubhouse">5. Pavilion & Parking</button>
+          </div>
+        </div>
+
+        <!-- Right: Dynamic Hotspot Details & Ground Rules Card -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div id="spotInspectorCard" class="p-6 sm:p-7 rounded-3xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-md space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="spotBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">
+                Zone 01 • Match Center
+              </span>
+              <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400" data-i18n="bpDayOnly">☀️ Daytime Play</span>
+            </div>
+            <h3 id="spotTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+              2 Prepared Center Turf Pitches
+            </h3>
+            <p id="spotDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Dual center wickets rolled and maintained for consistent bounce and carry. Ideal for competitive Leather Ball T20 matches as well as Tennis Ball fixtures.
+            </p>
+            <ul id="spotBullets" class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 pt-2 border-t border-slate-200 dark:border-stadium-border">
+              <li>✓ Fresh pitch rotation for weekend & tournament matches</li>
+              <li>✓ Stumps, bails & basic match gear available on ground</li>
+              <li>✓ Dedicated warm-up & stretching zone beside the outfield</li>
+            </ul>
+          </div>
+
+          <!-- Ground Rules & Footwear Notice (From Playo) -->
+          <div class="p-5 sm:p-6 rounded-3xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-2.5">
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-amber-900 dark:text-amber-300 flex items-center gap-2" data-i18n="rulesTitle">
+              ⚠️ Ground Rules & Match Guidelines
+            </h4>
+            <ul class="text-xs sm:text-sm text-amber-950/90 dark:text-amber-100/90 space-y-1.5 font-medium">
+              <li data-i18n="rule1">• Proper cricket/sports shoes required — barefoot play is strictly prohibited.</li>
+              <li data-i18n="rule2">• Daytime slots only (Morning & Afternoon sessions; no floodlights).</li>
+              <li data-i18n="rule3">• Both Leather Ball & Tennis Ball formats permitted as per booked slot.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SLOT PRICING & TOURNAMENT PACKAGES
+       ========================================================= -->
+  <section id="packages" class="py-14 sm:py-20 bg-slate-50 dark:bg-stadium-dark border-b border-slate-200/80 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-i18n="pkgKicker">
+          Transparent Ground Tariffs
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white" data-i18n="pkgTitle">
+          Match Slots, Tournaments & Academy
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300" data-i18n="pkgSub">
+          Choose an individual T20 leather match slot, organize a custom league, or join our daily coaching academy.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Card 1: Individual T20 Leather Match (Featured) -->
+        <div class="relative rounded-3xl bg-white dark:bg-stadium-card border-2 border-emerald-500 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+          <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold uppercase tracking-wider shadow" data-i18n="pkgPopular">
+            Most Booked
+          </div>
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-2xl">
+              🏏
+            </div>
+            <h3 class="text-xl font-black text-slate-900 dark:text-white" data-i18n="pkg1Title">
+              Individual T20 Leather Match
+            </h3>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">₹2,000</span>
+              <span class="text-sm font-bold text-slate-500 dark:text-slate-400" data-i18n="pkg1Unit">/ team</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="pkg1Desc">
+              Competitive 20-over daytime match on our prepared center turf wickets with a 65m+ boundary.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 pt-3 border-t border-slate-100 dark:border-stadium-border">
+              <li data-i18n="pkg1F1">✓ Prepared center turf pitch & boundary ropes</li>
+              <li data-i18n="pkg1F2">✓ Morning or Afternoon daytime slot</li>
+              <li data-i18n="pkg1F3">✓ Dugouts, drinking water & PA announcements</li>
+              <li data-i18n="pkg1F4">✓ CricHeroes match scoring support</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="selectBookingPackage('Individual T20 Leather Match (₹2,000/team)')"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+            data-i18n="pkg1Btn"
+          >
+            Select T20 Leather Slot →
+          </button>
+        </div>
+
+        <!-- Card 2: Tournaments & Corporate Leagues -->
+        <div class="rounded-3xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-md p-6 sm:p-8 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 flex items-center justify-center text-2xl">
+              🏆
+            </div>
+            <h3 class="text-xl font-black text-slate-900 dark:text-white" data-i18n="pkg2Title">
+              Tournaments & Corporate Events
+            </h3>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white" data-i18n="pkg2Price">Custom Quote</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="pkg2Desc">
+              Tournament pricing varies depending on the organizer, number of days, leather or tennis ball format, and overs.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 pt-3 border-t border-slate-100 dark:border-stadium-border">
+              <li data-i18n="pkg2F1">✓ Full-day / multi-day ground reservation</li>
+              <li data-i18n="pkg2F2">✓ Both Leather & Tennis ball tournaments</li>
+              <li data-i18n="pkg2F3">✓ Live YouTube streaming & PA commentary setup</li>
+              <li data-i18n="pkg2F4">✓ Spectator seating, Wi-Fi & ample parking</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="selectBookingPackage('Tournament / Corporate Event (Custom Organizer Pricing)')"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm transition-all cursor-pointer"
+            data-i18n="pkg2Btn"
+          >
+            Request Tournament Quote →
+          </button>
+        </div>
+
+        <!-- Card 3: Dabas Cricket Academy & Practice Nets -->
+        <div class="rounded-3xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-md p-6 sm:p-8 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-400 flex items-center justify-center text-2xl">
+              🎯
+            </div>
+            <h3 class="text-xl font-black text-slate-900 dark:text-white" data-i18n="pkg3Title">
+              Cricket Academy & Practice Nets
+            </h3>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white" data-i18n="pkg3Price">Free Trial Session</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="pkg3Desc">
+              Structured outdoor cricket coaching for kids, youth, and club players with 2 dedicated practice nets and fitness drills.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 pt-3 border-t border-slate-100 dark:border-stadium-border">
+              <li data-i18n="pkg3F1">✓ Group batches & 1-on-1 personal coaching</li>
+              <li data-i18n="pkg3F2">✓ 2 dedicated practice nets + center wicket match-play</li>
+              <li data-i18n="pkg3F3">✓ Cardio, agility & warm-up conditioning zone</li>
+              <li data-i18n="pkg3F4">✓ Dedicated parents’ waiting & seating area</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="selectBookingPackage('Cricket Academy Trial / Practice Net Session')"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-sm transition-all cursor-pointer"
+            data-i18n="pkg3Btn"
+          >
+            Book Free Academy Trial →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STADIUM AMENITIES GRID (NO FLOODLIGHTS / NO SWIMMING POOL)
+       ========================================================= -->
+  <section id="facilities" class="py-14 sm:py-20 bg-white dark:bg-stadium-card/50 border-b border-slate-200/80 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-i18n="facKicker">
+            Player & Spectator Comfort
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white" data-i18n="facTitle">
+            Match-Day Facilities & Amenities
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md" data-i18n="facNote">
+          Designed for full-day tournaments and family-friendly academy sessions on Hapur–Modinagar Road.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">🛡️</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f1Title">Boundary Nets</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f1Desc">High perimeter netting around the 65m+ outfield.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">🏟️</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f2Title">Dugouts & Seating</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f2Desc">Shaded team dugouts and spectator seating areas.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">📢</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f3Title">PA & Speakers</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f3Desc">Live match commentary & tournament announcement setup.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">🚿</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f4Title">Changing & Showers</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f4Desc">Clean changing rooms, washrooms, and shower facilities.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">💧</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f5Title">Water & First Aid</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f5Desc">RO drinking water stations and on-ground first-aid kit.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">👨‍👩‍👧</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f6Title">Parents’ Waiting Area</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f6Desc">Comfortable lounge with Wi-Fi and mobile charging points.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">🏃</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f7Title">Warm-Up Zone</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f7Desc">Dedicated stretching, cardio & pre-match conditioning area.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-stadium-card border border-slate-200 dark:border-stadium-border space-y-1.5">
+          <div class="text-2xl">🅿️</div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="f8Title">Parking & CCTV</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="f8Desc">Spacious wheelchair-accessible parking under CCTV security.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DUAL LEAD CAPTURE BOOKING PANEL (WHATSAPP + EMAIL)
+       ========================================================= -->
+  <section id="booking" class="py-14 sm:py-20 bg-slate-50 dark:bg-stadium-dark border-b border-slate-200/80 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-xl overflow-hidden">
+        <div class="grid lg:grid-cols-12">
+          
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-emerald-800 via-emerald-900 to-slate-900 text-white p-6 sm:p-10 flex flex-col justify-between space-y-8">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-extrabold uppercase tracking-wider" data-i18n="bkBadge">
+                Instant Ground Desk
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black leading-tight" data-i18n="bkTitle">
+                Book Your Slot or Send an Inquiry
+              </h2>
+              <p class="text-sm text-emerald-100/90 leading-relaxed" data-i18n="bkDesc">
+                Fill in your match or academy details to generate an instant booking request directly to Sagar Chaudhary on WhatsApp (+91 87001 17345) or Email.
+              </p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">👤</div>
+                <div>
+                  <div class="text-xs text-emerald-300 font-semibold" data-i18n="bkOwnerLbl">Ground Owner</div>
+                  <div class="font-bold">Sagar Chaudhary</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">📞</div>
+                <div>
+                  <div class="text-xs text-emerald-300 font-semibold" data-i18n="bkPhoneLbl">Phone & WhatsApp</div>
+                  <a href="tel:+918700117345" class="font-bold hover:underline">+91 87001 17345</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">✉️</div>
+                <div>
+                  <div class="text-xs text-emerald-300 font-semibold" data-i18n="bkEmailLbl">Email</div>
+                  <a href="mailto:chaudharysagar865@gmail.com" class="font-bold hover:underline break-all">chaudharysagar865@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- External Booking Platforms -->
+            <div class="pt-4 border-t border-white/15 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-300" data-i18n="bkPlatforms">
+                Also Listed On
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://playo.co/venues/khanjarpur-ghaziabad/dabas-cricket-stadium-khanjarpur-ghaziabad" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors">
+                  Playo ↗
+                </a>
+                <a href="https://discover.lyfskills.com/facilities/7026" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors">
+                  LyfSkills ↗
+                </a>
+                <a href="https://cricheroes.com/cricket-ground-detail/782575/modinagar/dabas-cricket-stadium" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors">
+                  CricHeroes ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Form Column -->
+          <div class="lg:col-span-7 p-6 sm:p-10">
+            <form id="leadBookingForm" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="leadName" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formNameLbl">
+                    Your Name / Captain Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="leadName"
+                    required
+                    placeholder="e.g. Rahul Sharma"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-stadium-dark border border-slate-300 dark:border-stadium-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="leadPhone" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formPhoneLbl">
+                    Your Mobile / WhatsApp *
+                  </label>
+                  <input
+                    type="tel"
+                    id="leadPhone"
+                    required
+                    placeholder="+91 98XXXXXXXX"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-stadium-dark border border-slate-300 dark:border-stadium-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="leadType" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formTypeLbl">
+                    Booking Category
+                  </label>
+                  <select
+                    id="leadType"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-stadium-dark border border-slate-300 dark:border-stadium-border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  >
+                    <option value="Individual T20 Leather Match (₹2,000/team)">Individual T20 Leather Match (₹2,000/team)</option>
+                    <option value="Tennis Ball Match Slot">Tennis Ball Match Slot</option>
+                    <option value="Tournament / Corporate Event (Custom Organizer Pricing)">Tournament / Corporate Event</option>
+                    <option value="Cricket Academy Trial / Practice Net Session">Cricket Academy Trial / Practice Nets</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="leadTeam" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formTeamLbl">
+                    Team Name / Player Age (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    id="leadTeam"
+                    placeholder="e.g. Modinagar Strikers XI"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-stadium-dark border border-slate-300 dark:border-stadium-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="leadDate" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formDateLbl">
+                    Preferred Date
+                  </label>
+                  <input
+                    type="date"
+                    id="leadDate"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-stadium-dark border border-slate-300 dark:border-stadium-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="leadSlot" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formSlotLbl">
+                    Daytime Session
+                  </label>
+                  <select
+                    id="leadSlot"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-stadium-dark border border-slate-300 dark:border-stadium-border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  >
+                    <option value="Morning Slot (7:00 AM – 11:30 AM)">Morning Slot (7:00 AM – 11:30 AM)</option>
+                    <option value="Afternoon Slot (12:30 PM – 5:00 PM)">Afternoon Slot (12:30 PM – 5:00 PM)</option>
+                    <option value="Full Day Tournament (7:00 AM – 5:00 PM)">Full Day Tournament (7:00 AM – 5:00 PM)</option>
+                    <option value="Academy Evening/Morning Batch">Academy Batch Session</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="leadNotes" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formNotesLbl">
+                  Additional Details (Ball type, number of teams, etc.)
+                </label>
+                <textarea
+                  id="leadNotes"
+                  rows="2"
+                  placeholder="Any special requirement for pitch, umpires, or tournament dates..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-stadium-dark border border-slate-300 dark:border-stadium-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                ></textarea>
+              </div>
+
+              <!-- Live Estimate Banner -->
+              <div id="liveEstimateBox" class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-200" data-i18n="estLabel">
+                  Estimated Tariff:
+                </span>
+                <span id="liveEstimateValue" class="text-sm sm:text-base font-black text-emerald-700 dark:text-emerald-400">
+                  ₹2,000 per team (Individual T20 Leather)
+                </span>
+              </div>
+
+              <!-- Dual Dispatch Action Buttons -->
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <button
+                  type="button"
+                  id="sendWhatsAppBtn"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <span>💬</span>
+                  <span data-i18n="btnSendWa">Send on WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="sendEmailBtn"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <span>✉️</span>
+                  <span data-i18n="btnSendEmail">Send via Email</span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
+                <span data-i18n="formInstantNote">Instant message pre-fill to +91 87001 17345 & chaudharysagar865@gmail.com</span>
+                <button type="button" id="copyInquiryBtn" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer" data-i18n="btnCopy">
+                  Copy Text
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STADIUM GALLERY & LIVE YOUTUBE STREAM SHOWCASE
+       ========================================================= -->
+  <section id="media" class="py-14 sm:py-20 bg-white dark:bg-stadium-card/50 border-b border-slate-200/80 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-i18n="medKicker">
+            Match Action & Highlights
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white" data-i18n="medTitle">
+            Stadium Gallery & Live Streams
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            href="https://www.instagram.com/dabas_cricket_stadium/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 transition-opacity"
+          >
+            <span>📸 Instagram @dabas_cricket_stadium ↗</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@dabascricketstadium1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+          >
+            <span>▶️ YouTube @dabascricketstadium1 ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Featured YouTube Match Stream + 2 Uploaded Photos Gallery -->
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- YouTube Embed (Semi-Final Royal Strikers vs All Star XI from @dabascricketstadium1) -->
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-stadium-border shadow-lg flex flex-col">
+          <div class="aspect-video w-full bg-black">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/AYG5PbaCBPg"
+              title="Dabas Cricket Stadium Live Match - Royal Strikers vs All Star XI"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="p-5 text-white space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-red-600 text-[11px] font-extrabold uppercase">YouTube Live & Highlights</span>
+            <h3 class="text-base sm:text-lg font-bold" data-i18n="ytTitle">Semi-Final: Royal Strikers vs All Star XI</h3>
+            <p class="text-xs text-slate-400" data-i18n="ytSub">Streamed live from Dabas Cricket Stadium, Hapur–Modinagar Road (@dabascricketstadium1).</p>
+          </div>
+        </div>
+
+        <!-- 2 Uploaded Photos Grid (IMG_20261129_131529.jpg.jpg & IMG_20261129_131538.jpg) -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-stadium-border shadow-sm h-64 sm:h-auto bg-slate-900">
+            <img
+              src="IMG_20261129_131529.jpg.jpg"
+              onerror="handleFallbackGraphic(this, 'trophy')"
+              alt="Sagar Chaudhary presenting Modinagar Legendary League Trophy at Dabas Cricket Stadium"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex items-end p-4">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Legendary League Finals</span>
+                <p class="text-xs font-bold text-white" data-i18n="gal1">Sagar Chaudhary Presenting Championship Trophy on Ground</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-stadium-border shadow-sm h-64 sm:h-auto bg-slate-900">
+            <img
+              src="IMG_20261129_131538.jpg"
+              onerror="handleFallbackGraphic(this, 'stadium')"
+              alt="Modinagar Legendary League finalists with medals and boundary nets in background"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex items-end p-4">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Tournament Day</span>
+                <p class="text-xs font-bold text-white" data-i18n="gal2">Teams & Medalists at Dabas Cricket Stadium Outfield</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GOOGLE MAPS LOCATION & DIRECTIONS
+       ========================================================= -->
+  <section id="location" class="py-14 sm:py-20 bg-slate-50 dark:bg-stadium-dark border-b border-slate-200/80 dark:border-stadium-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-i18n="locKicker">
+            Easy Expressway Connectivity
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white" data-i18n="locTitle">
+            Stadium Location & Directions
+          </h2>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=28.8110,77.6099"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all"
+        >
+          <span>📍</span>
+          <span data-i18n="locOpenMaps">Open in Google Maps ↗</span>
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Address & Landmarks Card -->
+        <div class="lg:col-span-4 p-6 sm:p-8 rounded-3xl bg-white dark:bg-stadium-card border border-slate-200 dark:border-stadium-border shadow-md flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white" data-i18n="locCardHead">
+              Dabas Cricket Stadium & Academy
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="locFullAddr">
+              Near Bhojpur Toll Plaza (Delhi–Meerut Expressway), Machhri Marg, Hapur–Modinagar Road, Village Khanjarpur, Modinagar / Ghaziabad, Uttar Pradesh 201204
+            </p>
+            <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-stadium-border text-xs sm:text-sm">
+              <div class="flex items-center gap-2.5 text-slate-700 dark:text-slate-200 font-semibold">
+                <span class="text-emerald-600">🛣️</span>
+                <span data-i18n="locLandmark1">2 mins from Bhojpur Toll Plaza (DME)</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-slate-700 dark:text-slate-200 font-semibold">
+                <span class="text-emerald-600">🚗</span>
+                <span data-i18n="locLandmark2">Direct access from Modinagar, Hapur, Ghaziabad & Meerut</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-slate-700 dark:text-slate-200 font-semibold">
+                <span class="text-emerald-600">⏰</span>
+                <span data-i18n="locHours">Open Daily: 6:00 AM – 6:00 PM (Daytime Operations)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-stadium-dark border border-slate-200 dark:border-stadium-border text-xs space-y-1">
+            <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="locOwnerContact">Direct Stadium Contact:</div>
+            <div class="text-slate-600 dark:text-slate-300">Sagar Chaudhary • +91 87001 17345</div>
+            <div class="text-emerald-600 dark:text-emerald-400 font-semibold">chaudharysagar865@gmail.com</div>
+          </div>
+        </div>
+
+        <!-- Embedded Google Map -->
+        <div class="lg:col-span-8 rounded-3xl overflow-hidden border border-slate-200 dark:border-stadium-border shadow-lg min-h-[340px] sm:min-h-[420px] bg-slate-200 dark:bg-stadium-card">
+          <iframe
+            title="Dabas Cricket Stadium Hapur Road Modinagar Google Map"
+            class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Dabas%20Cricket%20Stadium%20Hapur%20Road%20Modinagar%2028.8110,77.6099&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          ></iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER (WITH LIVE VISITOR COUNTER & OFFICIAL CREST)
+       ========================================================= -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <img
+          src="logo.jpg"
+          onerror="handleFallbackGraphic(this, 'logo')"
+          alt="Dabas Cricket Stadium Logo"
+          class="w-11 h-11 rounded-full object-cover border border-amber-500/60 shrink-0"
+        />
+        <div>
+          <p class="font-extrabold text-white" data-i18n="brandName">DABAS CRICKET STADIUM</p>
+          <p class="text-xs mt-1" data-i18n="footerSub">Managed by Sagar Chaudhary • Hapur–Modinagar Road, Near Bhojpur Toll Plaza (DME)</p>
+        </div>
+      </div>
+
+      <!-- Footer Live Visitor Counter Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span data-i18n="footerVisitorLbl">Total Visitors:</span>
+        <span id="footerVisitorCount" class="font-black text-emerald-400">1,482</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="https://www.instagram.com/dabas_cricket_stadium/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+        <a href="https://www.youtube.com/@dabascricketstadium1" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">YouTube</a>
+        <a href="https://cricheroes.com/cricket-ground-detail/782575/modinagar/dabas-cricket-stadium" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">CricHeroes</a>
+        <a href="https://playo.co/venues/khanjarpur-ghaziabad/dabas-cricket-stadium-khanjarpur-ghaziabad" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Playo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       STICKY MOBILE QUICK-ACTION DOCK
+       ========================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden glass-nav bg-white/95 dark:bg-stadium-dark/95 border-t border-slate-200 dark:border-stadium-border px-3 py-2.5 grid grid-cols-4 gap-2 shadow-2xl">
+    <a href="tel:+918700117345" class="flex flex-col items-center justify-center py-1 rounded-xl bg-slate-100 dark:bg-stadium-card text-slate-800 dark:text-slate-100 text-[11px] font-bold">
+      <span>📞</span>
+      <span data-i18n="mobCall">Call</span>
+    </a>
+    <a href="https://wa.me/918700117345?text=Hello%20Sagar%20Chaudhary%2C%20I%20want%20to%20book%20a%20slot%20at%20Dabas%20Cricket%20Stadium." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">
+      <span>💬</span>
+      <span>WhatsApp</span>
+    </a>
+    <a href="#booking" class="flex flex-col items-center justify-center py-1 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-extrabold">
+      <span>🏏</span>
+      <span data-i18n="mobBook">Book Slot</span>
+    </a>
+    <a href="https://www.google.com/maps/search/?api=1&query=28.8110,77.6099" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1 rounded-xl bg-slate-100 dark:bg-stadium-card text-slate-800 dark:text-slate-100 text-[11px] font-bold">
+      <span>📍</span>
+      <span data-i18n="mobMap">Directions</span>
+    </a>
+  </div>
+
+  <!-- Floating WhatsApp Quick-Chat Button -->
+  <a
+    href="https://wa.me/918700117345?text=Hello%20Sagar%20Chaudhary%2C%20I%20would%20like%20to%20enquire%20about%20slot%20booking%20at%20Dabas%20Cricket%20Stadium."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp with Dabas Cricket Stadium"
+    class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 group inline-flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-emerald-950/30 border-2 border-white/80 dark:border-slate-900 hover:scale-105 active:scale-95 transition-all"
+  >
+    <span class="relative flex items-center justify-center w-6 h-6">
+      <span class="absolute inline-flex h-full w-full rounded-full bg-white opacity-30 animate-ping"></span>
+      <svg class="w-6 h-6 fill-current relative" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.8l6.58-1.726a12.74 12.74 0 0 0 6.324 1.678h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.392h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.904 1.024 1.042-3.806-.252-.402a10.574 10.574 0 0 1-1.622-5.646c0-5.858 4.766-10.624 10.628-10.624 2.838 0 5.506 1.106 7.512 3.114a10.556 10.556 0 0 1 3.11 7.514c0 5.86-4.766 10.626-10.624 10.626zm5.828-7.958c-.32-.16-1.89-.932-2.182-1.038-.294-.106-.508-.16-.72.16-.214.32-.826 1.038-1.012 1.252-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.134-.294-.214-.614-.374z"/>
+      </svg>
+    </span>
+    <span class="hidden sm:inline" data-i18n="floatWa">WhatsApp Us</span>
+  </a>
+
+  <!-- Custom Non-Blocking Toast Notification -->
+  <div id="toastBox" class="fixed bottom-36 md:bottom-20 right-4 sm:right-6 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-emerald-500/40"></div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC (I18N, CRICHEROES HUB, GAME, THEME, LEADS)
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. GENERATED CRISP VECTOR FALLBACKS (BASE64-ENCODED SVGs)
+    // ---------------------------------------------------------
+    function svgToBase64Uri(svgString) {
+      return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgString.trim())));
+    }
+
+    const GENERATED_LOGO_SVG = svgToBase64Uri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="120" r="116" fill="#0f172a" stroke="url(#goldRim)" stroke-width="8"/>
+        <circle cx="120" cy="120" r="102" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.5"/>
+        <path d="M55 155 Q120 128 185 155 L170 176 Q120 158 70 176 Z" fill="#059669"/>
+        <polygon points="114,142 126,142 132,174 108,174" fill="#fde68a"/>
+        <rect x="109" y="42" width="4" height="36" rx="1.5" fill="url(#goldRim)"/>
+        <rect x="118" y="42" width="4" height="36" rx="1.5" fill="url(#goldRim)"/>
+        <rect x="127" y="42" width="4" height="36" rx="1.5" fill="url(#goldRim)"/>
+        <circle cx="120" cy="84" r="15" fill="#b91c1c" stroke="#fef08a" stroke-width="2"/>
+        <text x="120" y="122" text-anchor="middle" fill="url(#goldRim)" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="2">DABAS</text>
+        <text x="120" y="137" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.5">CRICKET STADIUM</text>
+        <text x="120" y="200" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="2">MODINAGAR</text>
+      </svg>
+    `);
+
+    const GENERATED_STADIUM_SVG = svgToBase64Uri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+          <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#047857"/>
+            <stop offset="100%" stop-color="#064e3b"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="230" fill="url(#sky)"/>
+        <path d="M0 220 Q200 185 400 215 Q600 185 800 220 L800 260 L0 260 Z" fill="#065f46"/>
+        <rect y="230" width="800" height="270" fill="url(#turf)"/>
+        <ellipse cx="400" cy="365" rx="355" ry="118" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="14 9"/>
+        <polygon points="365,270 392,270 384,455 335,455" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        <polygon points="408,270 435,270 465,455 416,455" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
+        <rect x="260" y="180" width="280" height="44" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="400" y="208" text-anchor="middle" fill="#fde68a" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="1.5">DABAS CRICKET STADIUM</text>
+      </svg>
+    `);
+
+    const GENERATED_TROPHY_SVG = svgToBase64Uri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+        <defs>
+          <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#064e3b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="450" fill="url(#bgDark)"/>
+        <circle cx="300" cy="205" r="150" fill="#f59e0b" opacity="0.1"/>
+        <circle cx="300" cy="205" r="110" fill="#10b981" opacity="0.14"/>
+        <path d="M235 125 L365 125 L350 205 Q300 245 250 205 Z" fill="url(#cupGold)"/>
+        <path d="M235 140 Q195 140 198 180 Q200 212 246 205" fill="none" stroke="#fbbf24" stroke-width="11" stroke-linecap="round"/>
+        <path d="M365 140 Q405 140 402 180 Q400 212 354 205" fill="none" stroke="#fbbf24" stroke-width="11" stroke-linecap="round"/>
+        <rect x="284" y="228" width="32" height="45" fill="url(#cupGold)"/>
+        <rect x="235" y="273" width="130" height="32" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
+        <text x="300" y="294" text-anchor="middle" fill="#fde68a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="900" letter-spacing="1.5">LEGENDARY LEAGUE</text>
+        <text x="300" y="75" text-anchor="middle" fill="#fde68a" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="2">DABAS CHAMPIONSHIP CUP</text>
+      </svg>
+    `);
+
+    const GENERATED_OWNER_SVG = svgToBase64Uri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 560">
+        <defs>
+          <linearGradient id="ownerBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#065f46"/>
+            <stop offset="55%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#020617"/>
+          </linearGradient>
+          <linearGradient id="trophyGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="560" fill="url(#ownerBg)"/>
+        <circle cx="250" cy="220" r="160" fill="#10b981" opacity="0.14"/>
+        <circle cx="250" cy="220" r="115" fill="#f59e0b" opacity="0.12"/>
+        <circle cx="220" cy="175" r="46" fill="#e2e8f0"/>
+        <path d="M135 370 Q140 250 220 250 Q300 250 305 370 Z" fill="#0284c7"/>
+        <path d="M195 252 L220 295 L245 252" fill="none" stroke="#fde68a" stroke-width="5"/>
+        <path d="M315 190 L375 190 L368 232 Q345 252 322 232 Z" fill="url(#trophyGold)"/>
+        <rect x="338" y="242" width="14" height="24" fill="url(#trophyGold)"/>
+        <rect x="320" y="266" width="50" height="14" rx="4" fill="#78350f"/>
+        <rect x="75" y="405" width="350" height="52" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+        <text x="250" y="437" text-anchor="middle" fill="#fde68a" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="1.5">SAGAR CHAUDHARY</text>
+      </svg>
+    `);
+
+    // Fallback handler when local image is unavailable in sandbox preview
+    function handleFallbackGraphic(imgEl, kind) {
+      imgEl.onerror = null;
+      if (kind === 'logo') {
+        imgEl.src = GENERATED_LOGO_SVG;
+      } else if (kind === 'trophy') {
+        imgEl.src = GENERATED_TROPHY_SVG;
+      } else if (kind === 'owner') {
+        imgEl.src = GENERATED_OWNER_SVG;
+      } else {
+        imgEl.src = GENERATED_STADIUM_SVG;
+      }
+    }
+
+    // Verify already-failed local images (in case onerror fired before script ran)
+    document.querySelectorAll('img[onerror]').forEach(img => {
+      if (img.complete && img.naturalWidth === 0) {
+        const attr = img.getAttribute('onerror') || '';
+        if (attr.includes('logo')) handleFallbackGraphic(img, 'logo');
+        else if (attr.includes('trophy')) handleFallbackGraphic(img, 'trophy');
+        else if (attr.includes('owner')) handleFallbackGraphic(img, 'owner');
+        else handleFallbackGraphic(img, 'stadium');
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 2. CRICHEROES OFFICIAL GROUND TOURNAMENTS & MATCHES (#782575)
+    // ---------------------------------------------------------
+    const CRICHEROES_GROUND_URL = "https://cricheroes.com/cricket-ground-detail/782575/modinagar/dabas-cricket-stadium";
+
+    const CRICHEROES_ITEMS = [
+      {
+        category: "tournaments",
+        status: "live",
+        ballType: "Leather Ball",
+        badgeEn: "🔴 ONGOING TOURNAMENT",
+        badgeHi: "🔴 चालू टूर्नामेंट",
+        titleEn: "Dabas Premier League Season-2 (2026)",
+        titleHi: "डाबास प्रीमियर लीग सीज़न-2 (2026)",
+        teamsEn: "16 Franchise Teams • T20 Knockout & League",
+        teamsHi: "16 फ्रेंचाइज़ी टीमें • T20 नॉकआउट और लीग",
+        dateEn: "Dabas Cricket Stadium, Hapur Road, Modinagar",
+        dateHi: "डाबास क्रिकेट स्टेडियम, हापुड़ रोड, मोदीनगर",
+        resultEn: "League & Super-8 stage active — live ball-by-ball scoring on CricHeroes.",
+        resultHi: "लीग और सुपर-8 चरण जारी — CricHeroes पर लाइव बॉल-बाय-बॉल स्कोरिंग।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "tournaments",
+        status: "upcoming",
+        ballType: "Leather Ball",
+        badgeEn: "🗓️ UPCOMING TOURNAMENT",
+        badgeHi: "🗓️ आगामी टूर्नामेंट",
+        titleEn: "Modinagar Corporate & Club T20 Cup",
+        titleHi: "मोदीनगर कॉर्पोरेट और क्लब T20 कप",
+        teamsEn: "Open Team Entries • Daytime Weekend Fixtures",
+        teamsHi: "टीम रजिस्ट्रेशन खुला • डे-टाइम वीकेंड मुकाबले",
+        dateEn: "Dabas Cricket Stadium • 65m+ Boundary",
+        dateHi: "डाबास क्रिकेट स्टेडियम • 65m+ बाउंड्री",
+        resultEn: "Contact Sagar Chaudhary (+91 87001 17345) for team entry & fixture schedule.",
+        resultHi: "टीम एंट्री और शेड्यूल के लिए सागर चौधरी (+91 87001 17345) से संपर्क करें।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "tournaments",
+        status: "recent",
+        ballType: "Leather Ball",
+        badgeEn: "✅ COMPLETED TOURNAMENT",
+        badgeHi: "✅ संपन्न टूर्नामेंट",
+        titleEn: "Modinagar Legendary League",
+        titleHi: "मोदीनगर लेजेंडरी लीग",
+        teamsEn: "Royal Strikers, All Star XI & Modinagar Clubs",
+        teamsHi: "रॉयल स्ट्राइकर्स, ऑल स्टार XI और मोदीनगर क्लब्स",
+        dateEn: "Hosted at Dabas Cricket Stadium, Modinagar",
+        dateHi: "डाबास क्रिकेट स्टेडियम, मोदीनगर में आयोजित",
+        resultEn: "Grand Final & Trophy Presentation hosted on center turf pitch.",
+        resultHi: "सेंटर टर्फ पिच पर भव्य फाइनल और ट्रॉफी वितरण समारोह संपन्न।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "tournaments",
+        status: "recent",
+        ballType: "Leather Ball",
+        badgeEn: "✅ COMPLETED TOURNAMENT",
+        badgeHi: "✅ संपन्न टूर्नामेंट",
+        titleEn: "3rd Sumit Verma Memorial U-15 Cricket Tournament 2026",
+        titleHi: "तीसरा सुमित वर्मा मेमोरियल U-15 क्रिकेट टूर्नामेंट 2026",
+        teamsEn: "Youth Academies • 30-Over Red Leather Format",
+        teamsHi: "यूथ अकादमी टीमें • 30-ओवर रेड लेदर फॉर्मेट",
+        dateEn: "Dabas Cricket Stadium, Khanjarpur, Modinagar",
+        dateHi: "डाबास क्रिकेट स्टेडियम, खंजरपुर, मोदीनगर",
+        resultEn: "Full youth tournament scorecards & MVP stats verified on CricHeroes.",
+        resultHi: "सभी यूथ मैच स्कोरकार्ड और MVP आंकड़े CricHeroes पर उपलब्ध।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "live",
+        ballType: "Leather Ball",
+        badgeEn: "🔴 LIVE / ONGOING",
+        badgeHi: "🔴 लाइव / चालू मैच",
+        titleEn: "Dabas Premier League — Morning T20 Clash",
+        titleHi: "डाबास प्रीमियर लीग — मॉर्निंग T20 मुकाबला",
+        teamsEn: "Modinagar XI vs Ghaziabad Strikers",
+        teamsHi: "मोदीनगर XI बनाम गाजियाबाद स्ट्राइकर्स",
+        dateEn: "Center Pitch #1 • Morning Daytime Session",
+        dateHi: "सेंटर पिच #1 • सुबह का डे-टाइम सत्र",
+        resultEn: "Live match updates & wagon wheel active on CricHeroes Ground #782575.",
+        resultHi: "CricHeroes ग्राउंड #782575 पर लाइव स्कोर और वैगन व्हील सक्रिय।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "upcoming",
+        ballType: "Leather Ball",
+        badgeEn: "🗓️ UPCOMING MATCH",
+        badgeHi: "🗓️ आगामी मैच",
+        titleEn: "Weekend Individual T20 Challenge",
+        titleHi: "वीकेंड इंडिविजुअल T20 चैलेंज",
+        teamsEn: "Hapur Challengers vs Modinagar Royals",
+        teamsHi: "हापुड़ चैलेंजर्स बनाम मोदीनगर रॉयल्स",
+        dateEn: "Upcoming Morning Slot (7:00 AM) • Pitch #1",
+        dateHi: "आगामी सुबह का स्लॉट (7:00 AM) • पिच #1",
+        resultEn: "Scheduled 20-over daytime leather ball fixture on 65m+ ground.",
+        resultHi: "65m+ ग्राउंड पर निर्धारित 20-ओवर डे-टाइम लेदर बॉल मुकाबला।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "upcoming",
+        ballType: "Tennis Ball",
+        badgeEn: "🗓️ UPCOMING MATCH",
+        badgeHi: "🗓️ आगामी मैच",
+        titleEn: "Afternoon Super-16 Tennis Ball Knockout",
+        titleHi: "दोपहर सुपर-16 टेनिस बॉल नॉकआउट",
+        teamsEn: "Khanjarpur Warriors vs Bhojpur Blasters",
+        teamsHi: "खंजरपुर वॉरियर्स बनाम भोजपुर ब्लास्टर्स",
+        dateEn: "Upcoming Afternoon Slot (1:00 PM) • Pitch #2",
+        dateHi: "आगामी दोपहर का स्लॉट (1:00 PM) • पिच #2",
+        resultEn: "Slot confirmed • Book your team’s next slot via WhatsApp.",
+        resultHi: "स्लॉट कन्फर्म • अपनी टीम के अगले मैच के लिए WhatsApp करें।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "recent",
+        ballType: "Leather Ball",
+        badgeEn: "✅ RECENT RESULT",
+        badgeHi: "✅ हालिया परिणाम",
+        titleEn: "Semi-Final: Royal Strikers vs All Star XI",
+        titleHi: "सेमी-फाइनल: रॉयल स्ट्राइकर्स बनाम ऑल स्टार XI",
+        teamsEn: "Royal Strikers won by 18 runs",
+        teamsHi: "रॉयल स्ट्राइकर्स ने 18 रनों से जीत दर्ज की",
+        dateEn: "Dabas Cricket Stadium • Streamed Live on YouTube",
+        dateHi: "डाबास क्रिकेट स्टेडियम • YouTube पर लाइव प्रसारित",
+        resultEn: "Royal Strikers 174/6 (20 Ov) beat All Star XI 156/8 (20 Ov).",
+        resultHi: "रॉयल स्ट्राइकर्स 174/6 (20 ओवर) ने ऑल स्टार XI 156/8 को हराया।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "recent",
+        ballType: "Leather Ball",
+        badgeEn: "✅ RECENT RESULT",
+        badgeHi: "✅ हालिया परिणाम",
+        titleEn: "Hungry Lions vs Shastrinagar Warriors",
+        titleHi: "हंग्री लायंस बनाम शास्त्रीनगर वॉरियर्स",
+        teamsEn: "Shastrinagar Warriors won by 6 wickets",
+        teamsHi: "शास्त्रीनगर वॉरियर्स ने 6 विकेट से मैच जीता",
+        dateEn: "Dabas Cricket Stadium, Modinagar",
+        dateHi: "डाबास क्रिकेट स्टेडियम, मोदीनगर",
+        resultEn: "Full scorecard, batting & bowling figures available on CricHeroes.",
+        resultHi: "पूरा स्कोरकार्ड, बल्लेबाजी और गेंदबाजी आंकड़े CricHeroes पर उपलब्ध।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "recent",
+        ballType: "Leather Ball",
+        badgeEn: "✅ RECENT RESULT",
+        badgeHi: "✅ हालिया परिणाम",
+        titleEn: "M C C Masuri vs Touri Stars",
+        titleHi: "एम सी सी मसूरी बनाम तौरी स्टार्स",
+        teamsEn: "M C C Masuri won by 24 runs",
+        teamsHi: "एम सी सी मसूरी ने 24 रनों से जीत दर्ज की",
+        dateEn: "Dabas Cricket Stadium, Hapur Road",
+        dateHi: "डाबास क्रिकेट स्टेडियम, हापुड़ रोड",
+        resultEn: "Verified T20 leather ball match scorecard on CricHeroes.",
+        resultHi: "CricHeroes पर सत्यापित T20 लेदर बॉल मैच स्कोरकार्ड।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "recent",
+        ballType: "Leather Ball",
+        badgeEn: "✅ RECENT RESULT",
+        badgeHi: "✅ हालिया परिणाम",
+        titleEn: "83 Champs vs Star Cricket Club",
+        titleHi: "83 चैंप्स बनाम स्टार क्रिकेट क्लब",
+        teamsEn: "Star Cricket Club won by 5 wickets",
+        teamsHi: "स्टार क्रिकेट क्लब ने 5 विकेट से जीत हासिल की",
+        dateEn: "Dabas Cricket Stadium, Modinagar",
+        dateHi: "डाबास क्रिकेट स्टेडियम, मोदीनगर",
+        resultEn: "Competitive chase completed in 18.4 overs on Center Turf Pitch.",
+        resultHi: "सेंटर टर्फ पिच पर 18.4 ओवर में रोमांचक लक्ष्य हासिल किया गया।",
+        link: CRICHEROES_GROUND_URL
+      },
+      {
+        category: "matches",
+        status: "recent",
+        ballType: "Leather Ball",
+        badgeEn: "✅ RECENT RESULT",
+        badgeHi: "✅ हालिया परिणाम",
+        titleEn: "Bhadola Bulls vs Dabas Cricket Academy",
+        titleHi: "भड़ोला बुल्स बनाम डाबास क्रिकेट अकादमी",
+        teamsEn: "Dabas Cricket Academy won by 31 runs",
+        teamsHi: "डाबास क्रिकेट अकादमी ने 31 रनों से जीत दर्ज की",
+        dateEn: "Dabas Cricket Stadium, Khanjarpur",
+        dateHi: "डाबास क्रिकेट स्टेडियम, खंजरपुर",
+        resultEn: "Strong all-round performance by Dabas Cricket Academy squad.",
+        resultHi: "डाबास क्रिकेट अकादमी टीम का शानदार ऑलराउंड प्रदर्शन।",
+        link: CRICHEROES_GROUND_URL
+      }
+    ];
+
+    let activeChFilter = "all";
+
+    function renderCricHeroesCards() {
+      const grid = document.getElementById("chMatchesGrid");
+      if (!grid) return;
+
+      const filtered = CRICHEROES_ITEMS.filter(item => {
+        if (activeChFilter === "all") return true;
+        if (activeChFilter === "tournaments") return item.category === "tournaments";
+        return item.status === activeChFilter;
+      });
+
+      grid.innerHTML = filtered.map(item => {
+        const isLive = item.status === "live";
+        const isUpcoming = item.status === "upcoming";
+        const isTourney = item.category === "tournaments";
+        const targetLink = item.link || CRICHEROES_GROUND_URL;
+
+        const badgeClass = isLive
+          ? "bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border-red-200 dark:border-red-800"
+          : isUpcoming
+          ? "bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+          : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
+
+        const title = currentLang === "hi" ? item.titleHi : item.titleEn;
+        const badge = currentLang === "hi" ? item.badgeHi : item.badgeEn;
+        const teams = currentLang === "hi" ? item.teamsHi : item.teamsEn;
+        const date = currentLang === "hi" ? item.dateHi : item.dateEn;
+        const result = currentLang === "hi" ? item.resultHi : item.resultEn;
+        const ctaText = currentLang === "hi"
+          ? (isTourney ? "CricHeroes पर टूर्नामेंट देखें ↗" : "CricHeroes पर स्कोरकार्ड देखें ↗")
+          : (isTourney ? "View Tournament on CricHeroes ↗" : "View Scorecard on CricHeroes ↗");
+        const bookText = currentLang === "hi" ? "स्लॉट बुक करें" : "Book Slot";
+
+        return `
+          <article class="rounded-3xl bg-white dark:bg-stadium-card border ${isTourney ? 'border-amber-300/80 dark:border-amber-700/60' : 'border-slate-200 dark:border-stadium-border'} p-5 sm:p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${badgeClass}">
+                  ${badge}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-stadium-dark text-slate-700 dark:text-slate-300 text-[11px] font-bold">
+                  ${isTourney ? "🏆 " : "🏏 "}${item.ballType}
+                </span>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug">
+                ${title}
+              </h3>
+
+              <p class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                ${teams}
+              </p>
+
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                📍 ${date}
+              </p>
+
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-stadium-dark/90 border border-slate-100 dark:border-stadium-border text-xs font-medium text-slate-700 dark:text-slate-300">
+                ${result}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-stadium-border flex items-center justify-between gap-2">
+              <a
+                href="${targetLink}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-extrabold text-amber-600 dark:text-amber-400 hover:underline"
+              >
+                ${ctaText}
+              </a>
+              <a
+                href="#booking"
+                class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-600 hover:text-white text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold transition-colors"
+              >
+                ${bookText}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".ch-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeChFilter = btn.dataset.chFilter;
+        document.querySelectorAll(".ch-tab-btn").forEach(b => {
+          b.className = "ch-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white dark:bg-stadium-card text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-stadium-border hover:border-emerald-500 cursor-pointer transition-all";
+        });
+        btn.className = "ch-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-md cursor-pointer transition-all";
+        renderCricHeroesCards();
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 3. LIVE WEBSITE VISITOR COUNTER (PERSISTENT ACROSS VISITS)
+    // ---------------------------------------------------------
+    function initVisitorCounter() {
+      const storageKey = "dabas_stadium_visitor_count_v1";
+      const sessionKey = "dabas_stadium_session_counted";
+      let count = parseInt(localStorage.getItem(storageKey), 10);
+      if (isNaN(count) || count < 1482) {
+        count = 1482;
+      }
+      if (!sessionStorage.getItem(sessionKey)) {
+        count += 1;
+        localStorage.setItem(storageKey, String(count));
+        sessionStorage.setItem(sessionKey, "1");
+      }
+      const formatted = count.toLocaleString("en-IN");
+      const heroEl = document.getElementById("heroVisitorCount");
+      const footerEl = document.getElementById("footerVisitorCount");
+      if (heroEl) heroEl.textContent = formatted;
+      if (footerEl) footerEl.textContent = formatted;
+    }
+
+    // ---------------------------------------------------------
+    // 4. BILINGUAL DICTIONARY (ENGLISH & HINDI)
+    // ---------------------------------------------------------
+    let currentLang = localStorage.getItem("dabas_lang") || "en";
+
+    const i18nData = {
+      en: {
+        brandName: "DABAS CRICKET STADIUM",
+        brandSub: "Hapur–Modinagar Road • Est. 2024",
+        navHome: "🏠 Home",
+        navMatches: "🔴 CricHeroes",
+        navOwner: "🤝 Owner",
+        navGame: "🏏 Play Game",
+        navGround: "🗺️ Ground Map",
+        navPricing: "💰 Slots & Pricing",
+        navFacilities: "🏟️ Facilities",
+        navBookingTab: "📅 Book Now",
+        navMedia: "📸 Gallery & Live",
+        navLocation: "📍 Location",
+        navBookBtn: "Book Slot",
+        heroOfficialCrest: "Official Ground #782575",
+        heroBadgeDay: "☀️ Daytime Matches & Academy",
+        heroOwnerBadge: "Owner: Sagar Chaudhary",
+        heroTitle: "Premier Cricket Ground & Academy on Hapur–Modinagar Road",
+        heroDesc: "Experience professional daytime cricket near Bhojpur Toll Plaza (Delhi–Meerut Expressway). Featuring a 65+ meter boundary, 2 prepared center turf pitches, and 2 dedicated practice nets for Leather & Tennis ball matches.",
+        statBoundary: "Full Boundary",
+        statPitchesVal: "2 Pitches",
+        statPitches: "Center Wickets",
+        statNetsVal: "2 Nets",
+        statNets: "Practice Lanes",
+        statPrice: "T20 Leather/Team",
+        statVisitors: "Stadium Visitors",
+        heroBtnBook: "Book Match / Academy",
+        heroBtnPlay: "Play Super Over Game",
+        heroBtnCricHeroes: "Live & Recent Scores",
+        heroCardTag: "Leather & Tennis Ball Ground",
+        heroCardLoc: "Near Bhojpur Toll Plaza (DME), Machhri Marg, Hapur–Modinagar Road, Khanjarpur",
+        heroCardFeat1: "Boundary Nets",
+        heroCardFeat2: "Dugouts & PA System",
+        heroCardFeat3: "Free Parking",
+
+        chLiveBadge: "CricHeroes Official Ground Hub",
+        chSectionTitle: "Ongoing, Upcoming & Recent Tournaments & Matches",
+        chSectionDesc: "Track ongoing leagues, upcoming fixtures, live ball-by-ball scorecards, and verified match results hosted at Dabas Cricket Stadium directly from CricHeroes.",
+        chCtaLiveBanner: "Open Live Ground Feed on CricHeroes ↗",
+        chTabAll: "All (12)",
+        chTabTournaments: "🏆 Tournaments (4)",
+        chTabLive: "🔴 Ongoing / Live (2)",
+        chTabUpcoming: "🗓️ Upcoming (3)",
+        chTabRecent: "✅ Recent Results (7)",
+        chFullScheduleLink: "View Complete Ground History on CricHeroes ↗",
+
+        ownerRoleTag: "Founder & Owner",
+        ownerSubTag: "Dabas Cricket Stadium & Academy",
+        ownerSectionKicker: "Meet The Stadium Owner",
+        ownerHeading: "Welcome to Dabas Cricket Stadium — Sagar Chaudhary",
+        ownerBio: "“Our vision on Hapur–Modinagar Road is to give local cricketers, corporate teams, and young academy talent an authentic stadium atmosphere—complete with true center turf wickets, a 65+ meter boundary, well-maintained practice nets, and smooth tournament organization. Whether you are booking an individual T20 match or hosting a multi-team league, we ensure top-tier hospitality on and off the field.”",
+        ownerDirectPhoneLbl: "Direct Booking & Tournament Desk",
+        ownerDirectEmailLbl: "Official Email",
+        ownerBtnWa: "Chat with Sagar Chaudhary on WhatsApp",
+        ownerBtnSlot: "Reserve a Pitch Slot →",
+
+        gameKicker: "🏏 Interactive Pitch Mini-Game",
+        gameTitle: "Dabas Super Over Challenge",
+        gameSub: "Step onto Dabas Cricket Stadium’s center pitch! Time your shot as the leather ball enters the hitting zone to clear the 65m+ boundary in 6 balls.",
+        gameRunsLbl: "Runs / Wkts",
+        gameBallsLbl: "Balls Left",
+        gameBestLbl: "Stadium Best",
+        gameOverLbl: "OVER:",
+        shotClassic: "Classic Drive",
+        shotLoft: "Lofted Power",
+        gameBtnBowl: "⚾ Bowl Delivery",
+        gameBtnHit: "🏏 SWING BAT!",
+        gameBtnReset: "↺ New Super Over",
+
+        bpKicker: "Interactive Stadium Layout",
+        bpTitle: "Explore Our 65m+ Ground & Pitch Blueprint",
+        bpSubtitle: "Tap any zone on the stadium map below to inspect our 2 center turf wickets, 2 practice nets, boundary perimeter, dugouts, and clubhouse facilities.",
+        bpMapHint: "👆 Tap a pulsing hotspot to inspect specs",
+        bpDayOnly: "☀️ Daytime Play",
+        pillPitches: "1. 2 Center Pitches",
+        pillBoundary: "2. 65m+ Boundary",
+        pillNets: "3. 2 Practice Nets",
+        pillDugouts: "4. Dugouts & PA",
+        pillClubhouse: "5. Pavilion & Parking",
+        rulesTitle: "⚠️ Ground Rules & Match Guidelines",
+        rule1: "• Proper cricket/sports shoes required — barefoot play is strictly prohibited.",
+        rule2: "• Daytime slots only (Morning & Afternoon sessions; no floodlights).",
+        rule3: "• Both Leather Ball & Tennis Ball formats permitted as per booked slot.",
+
+        pkgKicker: "Transparent Ground Tariffs",
+        pkgTitle: "Match Slots, Tournaments & Academy",
+        pkgSub: "Choose an individual T20 leather match slot, organize a custom league, or join our daily coaching academy.",
+        pkgPopular: "Most Booked",
+        pkg1Title: "Individual T20 Leather Match",
+        pkg1Unit: "/ team",
+        pkg1Desc: "Competitive 20-over daytime match on our prepared center turf wickets with a 65m+ boundary.",
+        pkg1F1: "✓ Prepared center turf pitch & boundary ropes",
+        pkg1F2: "✓ Morning or Afternoon daytime slot",
+        pkg1F3: "✓ Dugouts, drinking water & PA announcements",
+        pkg1F4: "✓ CricHeroes match scoring support",
+        pkg1Btn: "Select T20 Leather Slot →",
+        pkg2Title: "Tournaments & Corporate Events",
+        pkg2Price: "Custom Quote",
+        pkg2Desc: "Tournament pricing varies depending on the organizer, number of days, leather or tennis ball format, and overs.",
+        pkg2F1: "✓ Full-day / multi-day ground reservation",
+        pkg2F2: "✓ Both Leather & Tennis ball tournaments",
+        pkg2F3: "✓ Live YouTube streaming & PA commentary setup",
+        pkg2F4: "✓ Spectator seating, Wi-Fi & ample parking",
+        pkg2Btn: "Request Tournament Quote →",
+        pkg3Title: "Cricket Academy & Practice Nets",
+        pkg3Price: "Free Trial Session",
+        pkg3Desc: "Structured outdoor cricket coaching for kids, youth, and club players with 2 dedicated practice nets and fitness drills.",
+        pkg3F1: "✓ Group batches & 1-on-1 personal coaching",
+        pkg3F2: "✓ 2 dedicated practice nets + center wicket match-play",
+        pkg3F3: "✓ Cardio, agility & warm-up conditioning zone",
+        pkg3F4: "✓ Dedicated parents’ waiting & seating area",
+        pkg3Btn: "Book Free Academy Trial →",
+
+        facKicker: "Player & Spectator Comfort",
+        facTitle: "Match-Day Facilities & Amenities",
+        facNote: "Designed for full-day tournaments and family-friendly academy sessions on Hapur–Modinagar Road.",
+        f1Title: "Boundary Nets",
+        f1Desc: "High perimeter netting around the 65m+ outfield.",
+        f2Title: "Dugouts & Seating",
+        f2Desc: "Shaded team dugouts and spectator seating areas.",
+        f3Title: "PA & Speakers",
+        f3Desc: "Live match commentary & tournament announcement setup.",
+        f4Title: "Changing & Showers",
+        f4Desc: "Clean changing rooms, washrooms, and shower facilities.",
+        f5Title: "Water & First Aid",
+        f5Desc: "RO drinking water stations and on-ground first-aid kit.",
+        f6Title: "Parents’ Waiting Area",
+        f6Desc: "Comfortable lounge with Wi-Fi and mobile charging points.",
+        f7Title: "Warm-Up Zone",
+        f7Desc: "Dedicated stretching, cardio & pre-match conditioning area.",
+        f8Title: "Parking & CCTV",
+        f8Desc: "Spacious wheelchair-accessible parking under CCTV security.",
+
+        bkBadge: "Instant Ground Desk",
+        bkTitle: "Book Your Slot or Send an Inquiry",
+        bkDesc: "Fill in your match or academy details to generate an instant booking request directly to Sagar Chaudhary on WhatsApp (+91 87001 17345) or Email.",
+        bkOwnerLbl: "Ground Owner",
+        bkPhoneLbl: "Phone & WhatsApp",
+        bkEmailLbl: "Email",
+        bkPlatforms: "Also Listed On",
+        formNameLbl: "Your Name / Captain Name *",
+        formPhoneLbl: "Your Mobile / WhatsApp *",
+        formTypeLbl: "Booking Category",
+        formTeamLbl: "Team Name / Player Age (Optional)",
+        formDateLbl: "Preferred Date",
+        formSlotLbl: "Daytime Session",
+        formNotesLbl: "Additional Details (Ball type, number of teams, etc.)",
+        estLabel: "Estimated Tariff:",
+        btnSendWa: "Send on WhatsApp",
+        btnSendEmail: "Send via Email",
+        formInstantNote: "Instant message pre-fill to +91 87001 17345 & chaudharysagar865@gmail.com",
+        btnCopy: "Copy Text",
+
+        medKicker: "Match Action & Highlights",
+        medTitle: "Stadium Gallery & Live Streams",
+        ytTitle: "Semi-Final: Royal Strikers vs All Star XI",
+        ytSub: "Streamed live from Dabas Cricket Stadium, Hapur–Modinagar Road (@dabascricketstadium1).",
+        gal1: "Sagar Chaudhary Presenting Championship Trophy on Ground",
+        gal2: "Teams & Medalists at Dabas Cricket Stadium Outfield",
+
+        locKicker: "Easy Expressway Connectivity",
+        locTitle: "Stadium Location & Directions",
+        locOpenMaps: "Open in Google Maps ↗",
+        locCardHead: "Dabas Cricket Stadium & Academy",
+        locFullAddr: "Near Bhojpur Toll Plaza (Delhi–Meerut Expressway), Machhri Marg, Hapur–Modinagar Road, Village Khanjarpur, Modinagar / Ghaziabad, Uttar Pradesh 201204",
+        locLandmark1: "2 mins from Bhojpur Toll Plaza (DME)",
+        locLandmark2: "Direct access from Modinagar, Hapur, Ghaziabad & Meerut",
+        locHours: "Open Daily: 6:00 AM – 6:00 PM (Daytime Operations)",
+        locOwnerContact: "Direct Stadium Contact:",
+        footerSub: "Managed by Sagar Chaudhary • Hapur–Modinagar Road, Near Bhojpur Toll Plaza (DME)",
+        footerVisitorLbl: "Total Visitors:",
+        mobCall: "Call",
+        mobBook: "Book Slot",
+        mobMap: "Directions",
+        floatWa: "WhatsApp Us"
+      },
+      hi: {
+        brandName: "डाबास क्रिकेट स्टेडियम",
+        brandSub: "हापुड़–मोदीनगर रोड • स्थापित 2024",
+        navHome: "🏠 होम",
+        navMatches: "🔴 CricHeroes",
+        navOwner: "🤝 संचालक",
+        navGame: "🏏 गेम खेलें",
+        navGround: "🗺️ ग्राउंड मैप",
+        navPricing: "💰 स्लॉट और शुल्क",
+        navFacilities: "🏟️ सुविधाएं",
+        navBookingTab: "📅 बुकिंग करें",
+        navMedia: "📸 गैलरी और लाइव",
+        navLocation: "📍 लोकेशन",
+        navBookBtn: "स्लॉट बुक करें",
+        heroOfficialCrest: "आधिकारिक ग्राउंड #782575",
+        heroBadgeDay: "☀️ डे-टाइम मैच और क्रिकेट अकादमी",
+        heroOwnerBadge: "संचालक: सागर चौधरी",
+        heroTitle: "हापुड़–मोदीनगर रोड का प्रमुख क्रिकेट ग्राउंड और अकादमी",
+        heroDesc: "भोजपुर टोल प्लाजा (दिल्ली–मेरठ एक्सप्रेसवे) के पास शानदार डे-टाइम क्रिकेट का अनुभव लें। यहाँ 65+ मीटर बाउंड्री, 2 तैयार सेंटर टर्फ पिच और लेदर व टेनिस बॉल अभ्यास के लिए 2 प्रैक्टिस नेट्स उपलब्ध हैं।",
+        statBoundary: "विशाल बाउंड्री",
+        statPitchesVal: "2 पिच",
+        statPitches: "सेंटर विकेट",
+        statNetsVal: "2 नेट्स",
+        statNets: "प्रैक्टिस लेन",
+        statPrice: "T20 लेदर / टीम",
+        statVisitors: "वेबसाइट विज़िटर्स",
+        heroBtnBook: "मैच / अकादमी बुक करें",
+        heroBtnPlay: "सुपर ओवर गेम खेलें",
+        heroBtnCricHeroes: "लाइव और हालिया स्कोर",
+        heroCardTag: "लेदर और टेनिस बॉल ग्राउंड",
+        heroCardLoc: "भोजपुर टोल प्लाजा (DME) के पास, मछरी मार्ग, हापुड़–मोदीनगर रोड, खंजरपुर",
+        heroCardFeat1: "बाउंड्री नेट्स",
+        heroCardFeat2: "डगआउट और PA सिस्टम",
+        heroCardFeat3: "निःशुल्क पार्किंग",
+
+        chLiveBadge: "CricHeroes आधिकारिक ग्राउंड हब",
+        chSectionTitle: "चालू, आगामी और हालिया टूर्नामेंट व मैच",
+        chSectionDesc: "डाबास क्रिकेट स्टेडियम में चल रहे टूर्नामेंट, आगामी मुकाबले, लाइव बॉल-बाय-बॉल स्कोरकार्ड और मैच परिणाम सीधे CricHeroes पर देखें।",
+        chCtaLiveBanner: "CricHeroes पर लाइव ग्राउंड फ़ीड देखें ↗",
+        chTabAll: "सभी (12)",
+        chTabTournaments: "🏆 टूर्नामेंट (4)",
+        chTabLive: "🔴 चालू / लाइव (2)",
+        chTabUpcoming: "🗓️ आगामी (3)",
+        chTabRecent: "✅ हालिया परिणाम (7)",
+        chFullScheduleLink: "CricHeroes पर पूरा ग्राउंड इतिहास देखें ↗",
+
+        ownerRoleTag: "संस्थापक एवं संचालक",
+        ownerSubTag: "डाबास क्रिकेट स्टेडियम और अकादमी",
+        ownerSectionKicker: "स्टेडियम संचालक से मिलें",
+        ownerHeading: "डाबास क्रिकेट स्टेडियम में स्वागत है — सागर चौधरी",
+        ownerBio: "“हापुड़–मोदीनगर रोड पर हमारा उद्देश्य स्थानीय क्रिकेटरों, कॉर्पोरेट टीमों और युवा अकादमी खिलाड़ियों को एक वास्तविक स्टेडियम जैसा माहौल देना है—जिसमें बेहतरीन सेंटर टर्फ विकेट, 65+ मीटर की बाउंड्री, शानदार प्रैक्टिस नेट्स और सुव्यवस्थित टूर्नामेंट आयोजन शामिल हैं।”",
+        ownerDirectPhoneLbl: "सीधी बुकिंग और टूर्नामेंट डेस्क",
+        ownerDirectEmailLbl: "आधिकारिक ईमेल",
+        ownerBtnWa: "सागर चौधरी से WhatsApp पर बात करें",
+        ownerBtnSlot: "पिच स्लॉट बुक करें →",
+
+        gameKicker: "🏏 इंटरैक्टिव पिच मिनी-गेम",
+        gameTitle: "डाबास सुपर ओवर चैलेंज",
+        gameSub: "डाबास क्रिकेट स्टेडियम की सेंटर पिच पर उतरें! लेदर बॉल के हिटिंग ज़ोन में आते ही सही समय पर शॉट लगाएं और 6 गेंदों में 65m+ बाउंड्री के पार छक्के जड़ें।",
+        gameRunsLbl: "रन / विकेट",
+        gameBallsLbl: "शेष गेंदें",
+        gameBestLbl: "सर्वश्रेष्ठ स्कोर",
+        gameOverLbl: "ओवर:",
+        shotClassic: "क्लासिक ड्राइव",
+        shotLoft: "लॉफ्टेड पावर",
+        gameBtnBowl: "⚾ गेंद फेंकें",
+        gameBtnHit: "🏏 शॉट लगाएं!",
+        gameBtnReset: "↺ नया सुपर ओवर",
+
+        bpKicker: "इंटरैक्टिव स्टेडियम लेआउट",
+        bpTitle: "हमारे 65m+ ग्राउंड और पिच का नक्शा देखें",
+        bpSubtitle: "नीचे दिए गए स्टेडियम मैप के किसी भी हिस्से पर टैप करें और 2 सेंटर टर्फ विकेट, 2 प्रैक्टिस नेट्स, बाउंड्री, डगआउट व अन्य सुविधाओं की जानकारी देखें।",
+        bpMapHint: "👆 जानकारी देखने के लिए चमकते बिंदु पर टैप करें",
+        bpDayOnly: "☀️ केवल दिन के मैच",
+        pillPitches: "1. 2 सेंटर पिच",
+        pillBoundary: "2. 65m+ बाउंड्री",
+        pillNets: "3. 2 प्रैक्टिस नेट्स",
+        pillDugouts: "4. डगआउट और PA",
+        pillClubhouse: "5. पवेलियन और पार्किंग",
+        rulesTitle: "⚠️ ग्राउंड नियम और दिशानिर्देश",
+        rule1: "• उचित क्रिकेट/स्पोर्ट्स जूते पहनना अनिवार्य है — नंगे पैर खेलना सख्त मना है।",
+        rule2: "• केवल दिन के स्लॉट उपलब्ध हैं (सुबह और दोपहर के सत्र; फ्लडलाइट्स नहीं हैं)।",
+        rule3: "• बुक किए गए स्लॉट के अनुसार लेदर बॉल और टेनिस बॉल दोनों की अनुमति है।",
+
+        pkgKicker: "पारदर्शी ग्राउंड शुल्क",
+        pkgTitle: "मैच स्लॉट, टूर्नामेंट और अकादमी",
+        pkgSub: "व्यक्तिगत T20 लेदर मैच स्लॉट चुनें, अपना टूर्नामेंट आयोजित करें, या हमारी दैनिक क्रिकेट अकादमी से जुड़ें।",
+        pkgPopular: "सबसे लोकप्रिय",
+        pkg1Title: "व्यक्तिगत T20 लेदर मैच",
+        pkg1Unit: "/ टीम",
+        pkg1Desc: "65m+ बाउंड्री और तैयार सेंटर टर्फ विकेट पर 20 ओवर का रोमांचक डे-टाइम मुकाबला।",
+        pkg1F1: "✓ तैयार सेंटर टर्फ पिच और बाउंड्री रोप",
+        pkg1F2: "✓ सुबह या दोपहर का डे-टाइम स्लॉट",
+        pkg1F3: "✓ डगआउट, पीने का पानी और PA अनाउंसमेंट",
+        pkg1F4: "✓ CricHeroes मैच स्कोरिंग सहायता",
+        pkg1Btn: "T20 लेदर स्लॉट चुनें →",
+        pkg2Title: "टूर्नामेंट और कॉर्पोरेट लीग",
+        pkg2Price: "कस्टम शुल्क",
+        pkg2Desc: "टूर्नामेंट का शुल्क आयोजक (ऑर्गनाइज़र), दिनों की संख्या, लेदर या टेनिस बॉल प्रारूप और ओवरों के आधार पर तय होता है।",
+        pkg2F1: "✓ पूरे दिन या मल्टी-डे ग्राउंड बुकिंग",
+        pkg2F2: "✓ लेदर और टेनिस बॉल दोनों टूर्नामेंट",
+        pkg2F3: "✓ लाइव YouTube स्ट्रीमिंग और कमेंट्री सुविधा",
+        pkg2F4: "✓ दर्शकों के बैठने की व्यवस्था, Wi-Fi और पार्किंग",
+        pkg2Btn: "टूर्नामेंट रेट पूछें →",
+        pkg3Title: "क्रिकेट अकादमी और प्रैक्टिस नेट्स",
+        pkg3Price: "निःशुल्क ट्रायल सेशन",
+        pkg3Desc: "बच्चों, युवाओं और क्लब खिलाड़ियों के लिए 2 समर्पित प्रैक्टिस नेट्स और फिटनेस ड्रिल्स के साथ आउटडोर कोचिंग।",
+        pkg3F1: "✓ ग्रुप बैच और 1-ऑन-1 पर्सनल कोचिंग",
+        pkg3F2: "✓ 2 प्रैक्टिस नेट्स + सेंटर विकेट मैच अभ्यास",
+        pkg3F3: "✓ कार्डियो, एजिलिटी और वार्म-अप ज़ोन",
+        pkg3F4: "✓ अभिभावकों (Parents) के बैठने की अलग व्यवस्था",
+        pkg3Btn: "फ्री अकादमी ट्रायल बुक करें →",
+
+        facKicker: "खिलाड़ियों और दर्शकों की सुविधा",
+        facTitle: "मैच-डे सुविधाएं और व्यवस्थाएं",
+        facNote: "हापुड़–मोदीनगर रोड पर पूरे दिन के टूर्नामेंट और अकादमी सत्रों के लिए सुसज्जित।",
+        f1Title: "बाउंड्री नेट्स",
+        f1Desc: "65m+ आउटफील्ड के चारों ओर ऊंची सुरक्षा जाली।",
+        f2Title: "डगआउट और सीटिंग",
+        f2Desc: "टीमों के लिए छायादार डगआउट और दर्शकों के बैठने की जगह।",
+        f3Title: "PA और स्पीकर सिस्टम",
+        f3Desc: "लाइव मैच कमेंट्री और टूर्नामेंट घोषणा के लिए साउंड सिस्टम।",
+        f4Title: "चेंजिंग रूम और शावर",
+        f4Desc: "स्वच्छ चेंजिंग रूम, वॉशरूम और शावर की सुविधा।",
+        f5Title: "पानी और फर्स्ट-एड",
+        f5Desc: "RO पीने का पानी और ग्राउंड पर प्राथमिक उपचार किट।",
+        f6Title: "पैरेंट्स वेटिंग एरिया",
+        f6Desc: "Wi-Fi और मोबाइल चार्जिंग पॉइंट के साथ आरामदायक वेटिंग एरिया।",
+        f7Title: "वार्म-अप ज़ोन",
+        f7Desc: "स्ट्रेचिंग, कार्डियो और प्री-मैच अभ्यास के लिए अलग क्षेत्र।",
+        f8Title: "पार्किंग और CCTV",
+        f8Desc: "CCTV निगरानी में विशाल और सुगम पार्किंग व्यवस्था।",
+
+        bkBadge: "तत्काल ग्राउंड डेस्क",
+        bkTitle: "अपना स्लॉट बुक करें या पूछताछ भेजें",
+        bkDesc: "अपने मैच या अकादमी का विवरण भरें और सीधे सागर चौधरी को WhatsApp (+91 87001 17345) या ईमेल पर बुकिंग अनुरोध भेजें।",
+        bkOwnerLbl: "स्टेडियम संचालक",
+        bkPhoneLbl: "फ़ोन और WhatsApp",
+        bkEmailLbl: "ईमेल",
+        bkPlatforms: "अन्य बुकिंग प्लेटफॉर्म",
+        formNameLbl: "आपका नाम / कप्तान का नाम *",
+        formPhoneLbl: "आपका मोबाइल / WhatsApp नंबर *",
+        formTypeLbl: "बुकिंग श्रेणी",
+        formTeamLbl: "टीम का नाम / खिलाड़ी की आयु (वैकल्पिक)",
+        formDateLbl: "पसंदीदा तारीख",
+        formSlotLbl: "दिन का सत्र (Daytime Session)",
+        formNotesLbl: "अतिरिक्त जानकारी (बॉल प्रकार, टीमों की संख्या आदि)",
+        estLabel: "अनुमानित शुल्क:",
+        btnSendWa: "WhatsApp पर भेजें",
+        btnSendEmail: "Email द्वारा भेजें",
+        formInstantNote: "+91 87001 17345 और chaudharysagar865@gmail.com पर सीधा संदेश",
+        btnCopy: "मैसेज कॉपी करें",
+
+        medKicker: "मैच एक्शन और झलकियां",
+        medTitle: "स्टेडियम गैलरी और लाइव स्ट्रीम",
+        ytTitle: "सेमी-फाइनल: रॉयल स्ट्राइकर्स बनाम ऑल स्टार XI",
+        ytSub: "डाबास क्रिकेट स्टेडियम, हापुड़–मोदीनगर रोड से लाइव प्रसारण (@dabascricketstadium1)।",
+        gal1: "ग्राउंड पर चैंपियनशिप ट्रॉफी प्रदान करते सागर चौधरी",
+        gal2: "डाबास क्रिकेट स्टेडियम आउटफील्ड पर टीमें और विजेता खिलाड़ी",
+
+        locKicker: "एक्सप्रेसवे से आसान पहुंच",
+        locTitle: "स्टेडियम लोकेशन और मार्ग",
+        locOpenMaps: "Google Maps में खोलें ↗",
+        locCardHead: "डाबास क्रिकेट स्टेडियम और अकादमी",
+        locFullAddr: "भोजपुर टोल प्लाजा (दिल्ली–मेरठ एक्सप्रेसवे) के पास, मछरी मार्ग, हापुड़–मोदीनगर रोड, ग्राम खंजरपुर, मोदीनगर / गाजियाबाद, उत्तर प्रदेश 201204",
+        locLandmark1: "भोजपुर टोल प्लाजा (DME) से मात्र 2 मिनट की दूरी पर",
+        locLandmark2: "मोदीनगर, हापुड़, गाजियाबाद और मेरठ से सीधा संपर्क",
+        locHours: "प्रतिदिन खुला: सुबह 6:00 बजे – शाम 6:00 बजे तक",
+        locOwnerContact: "सीधा स्टेडियम संपर्क:",
+        footerSub: "संचालक: सागर चौधरी • हापुड़–मोदीनगर रोड, भोजपुर टोल प्लाजा (DME) के पास",
+        footerVisitorLbl: "कुल विज़िटर्स:",
+        mobCall: "कॉल करें",
+        mobBook: "स्लॉट बुक",
+        mobMap: "रास्ता देखें",
+        floatWa: "WhatsApp करें"
+      }
+    };
+
+    const blueprintSpots = {
+      pitches: {
+        badgeEn: "Zone 01 • Match Center",
+        badgeHi: "ज़ोन 01 • मैच सेंटर",
+        titleEn: "2 Prepared Center Turf Pitches",
+        titleHi: "2 तैयार सेंटर टर्फ पिच",
+        descEn: "Dual center wickets rolled and maintained for consistent bounce and carry. Ideal for competitive Leather Ball T20 matches as well as Tennis Ball fixtures.",
+        descHi: "समान उछाल और गति के लिए तैयार दो सेंटर विकेट। प्रतिस्पर्धी लेदर बॉल T20 मैचों और टेनिस बॉल मुकाबलों दोनों के लिए उपयुक्त।",
+        bulletsEn: [
+          "✓ Fresh pitch rotation for weekend & tournament matches",
+          "✓ Stumps, bails & basic match gear available on ground",
+          "✓ Dedicated warm-up & stretching zone beside the outfield"
+        ],
+        bulletsHi: [
+          "✓ वीकेंड और टूर्नामेंट मैचों के लिए फ्रेश पिच रोटेशन",
+          "✓ स्टंप्स, बेल्स और बुनियादी मैच उपकरण ग्राउंड पर उपलब्ध",
+          "✓ आउटफील्ड के पास समर्पित वार्म-अप और स्ट्रेचिंग ज़ोन"
+        ]
+      },
+      boundary: {
+        badgeEn: "Zone 02 • Outfield",
+        badgeHi: "ज़ोन 02 • आउटफील्ड",
+        titleEn: "65+ Meter Lush Green Boundary",
+        titleHi: "65+ मीटर हरी-भरी बाउंड्री",
+        descEn: "Expansive 65+ meter boundary perimeter surrounded by high boundary nets to keep play fast, safe, and uninterrupted.",
+        descHi: "65+ मीटर की विशाल बाउंड्री और चारों ओर ऊंचे बाउंड्री नेट्स, जिससे खेल तेज़, सुरक्षित और निर्बाध रहता है।",
+        bulletsEn: [
+          "✓ Full 65+ meter dimensions for genuine boundary value",
+          "✓ High perimeter boundary nets installed around ground",
+          "✓ Well-maintained outfield grass for diving & fielding"
+        ],
+        bulletsHi: [
+          "✓ वास्तविक बाउंड्री अनुभव के लिए 65+ मीटर का मैदान",
+          "✓ ग्राउंड के चारों ओर ऊंचे बाउंड्री नेट्स की सुरक्षा",
+          "✓ डाइविंग और फील्डिंग के लिए अच्छी तरह से तैयार आउटफील्ड घास"
+        ]
+      },
+      nets: {
+        badgeEn: "Zone 03 • Coaching & Warm-Up",
+        badgeHi: "ज़ोन 03 • कोचिंग और अभ्यास",
+        titleEn: "2 Dedicated Practice Nets",
+        titleHi: "2 समर्पित प्रैक्टिस नेट्स",
+        descEn: "Two enclosed practice lanes for pre-match batting/bowling warm-ups and daily Dabas Cricket Academy coaching batches.",
+        descHi: "मैच से पहले बल्लेबाजी/गेंदबाजी अभ्यास और दैनिक डाबास क्रिकेट अकादमी बैचों के लिए दो अलग प्रैक्टिस नेट्स।",
+        bulletsEn: [
+          "✓ Group academy sessions & 1-on-1 personal coaching",
+          "✓ Separate from center wickets to keep match pitches fresh",
+          "✓ Free trial sessions available for aspiring cricketers"
+        ],
+        bulletsHi: [
+          "✓ ग्रुप अकादमी सेशन और 1-ऑन-1 पर्सनल कोचिंग",
+          "✓ मैच पिचों को सुरक्षित रखने के लिए अलग अभ्यास लेन",
+          "✓ नए खिलाड़ियों के लिए निःशुल्क ट्रायल सेशन उपलब्ध"
+        ]
+      },
+      dugouts: {
+        badgeEn: "Zone 04 • Match Operations",
+        badgeHi: "ज़ोन 04 • मैच संचालन",
+        titleEn: "Team Dugouts, Seating & PA System",
+        titleHi: "टीम डगआउट, सीटिंग और PA सिस्टम",
+        descEn: "Shaded team dugouts paired with a PA speaker setup for live commentary, announcements, and spectator comfort.",
+        descHi: "लाइव कमेंट्री, टूर्नामेंट घोषणाओं और दर्शकों की सुविधा के लिए छायादार टीम डगआउट और PA स्पीकर सिस्टम।",
+        bulletsEn: [
+          "✓ Separate shaded seating for both competing squads",
+          "✓ PA & microphone setup for tournaments & finals",
+          "✓ RO drinking water & first-aid station nearby"
+        ],
+        bulletsHi: [
+          "✓ दोनों टीमों के लिए अलग छायादार बैठने की व्यवस्था",
+          "✓ टूर्नामेंट और फाइनल के लिए PA व माइक सिस्टम",
+          "✓ पास में RO पीने का पानी और प्राथमिक उपचार केंद्र"
+        ]
+      },
+      clubhouse: {
+        badgeEn: "Zone 05 • Amenities & Access",
+        badgeHi: "ज़ोन 05 • सुविधाएं और पार्किंग",
+        titleEn: "Pavilion, Parents’ Lounge & Parking",
+        titleHi: "पवेलियन, पैरेंट्स लाउंज और पार्किंग",
+        descEn: "Complete player and family facilities including changing rooms, showers, Wi-Fi waiting lounge, CCTV, and wheelchair-accessible parking.",
+        descHi: "चेंजिंग रूम, शावर, Wi-Fi वेटिंग लाउंज, CCTV और व्हीलचेयर-सुलभ पार्किंग सहित खिलाड़ियों व परिवारों के लिए पूर्ण सुविधाएं।",
+        bulletsEn: [
+          "✓ Clean changing rooms, washrooms & shower facilities",
+          "✓ Parents’ waiting lounge with Wi-Fi & charging points",
+          "✓ Spacious vehicle parking right off Hapur–Modinagar Road"
+        ],
+        bulletsHi: [
+          "✓ स्वच्छ चेंजिंग रूम, वॉशरूम और शावर सुविधा",
+          "✓ Wi-Fi और चार्जिंग पॉइंट के साथ पैरेंट्स वेटिंग एरिया",
+          "✓ हापुड़–मोदीनगर रोड से सीधे जुड़ी विशाल पार्किंग"
+        ]
+      }
+    };
+
+    let activeSpotKey = "pitches";
+
+    function renderSpotInspector(key) {
+      activeSpotKey = key;
+      const spot = blueprintSpots[key];
+      if (!spot) return;
+
+      document.getElementById("spotBadge").textContent = currentLang === "hi" ? spot.badgeHi : spot.badgeEn;
+      document.getElementById("spotTitle").textContent = currentLang === "hi" ? spot.titleHi : spot.titleEn;
+      document.getElementById("spotDesc").textContent = currentLang === "hi" ? spot.descHi : spot.descEn;
+
+      const bullets = currentLang === "hi" ? spot.bulletsHi : spot.bulletsEn;
+      document.getElementById("spotBullets").innerHTML = bullets.map(b => `<li>${b}</li>`).join("");
+
+      document.querySelectorAll(".spot-pill").forEach(btn => {
+        if (btn.dataset.spot === key) {
+          btn.className = "spot-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition-all cursor-pointer";
+        } else {
+          btn.className = "spot-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/90 text-emerald-100 hover:bg-emerald-800 transition-all cursor-pointer";
+        }
+      });
+    }
+
+    document.querySelectorAll(".hotspot-btn, .spot-pill").forEach(el => {
+      el.addEventListener("click", () => renderSpotInspector(el.dataset.spot));
+    });
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("dabas_lang", lang);
+      document.documentElement.lang = lang;
+
+      const dict = i18nData[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const enBadge = document.getElementById("langEnBadge");
+      const hiBadge = document.getElementById("langHiBadge");
+      if (lang === "hi") {
+        hiBadge.className = "px-2.5 py-1 rounded-full bg-emerald-600 text-white transition-all";
+        enBadge.className = "px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 transition-all";
+      } else {
+        enBadge.className = "px-2.5 py-1 rounded-full bg-emerald-600 text-white transition-all";
+        hiBadge.className = "px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 transition-all";
+      }
+
+      renderSpotInspector(activeSpotKey);
+      renderCricHeroesCards();
+    }
+
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "hi" : "en");
+    });
+
+    // ---------------------------------------------------------
+    // 5. DAYLIGHT TURF / DARK STADIUM THEME SWITCHER
+    // ---------------------------------------------------------
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const moonIcon = document.getElementById("moonIcon");
+    const sunIcon = document.getElementById("sunIcon");
+
+    function setTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add("dark");
+        moonIcon.classList.add("hidden");
+        sunIcon.classList.remove("hidden");
+        localStorage.setItem("dabas_theme", "dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+        localStorage.setItem("dabas_theme", "light");
+      }
+    }
+
+    const savedTheme = localStorage.getItem("dabas_theme");
+    if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      setTheme(true);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      setTheme(!document.documentElement.classList.contains("dark"));
+    });
+
+    // ---------------------------------------------------------
+    // 6. INTERACTIVE CRICKET BATTING MINI-GAME (SUPER OVER)
+    // ---------------------------------------------------------
+    (function initSuperOverGame() {
+      const canvas = document.getElementById("cricketGameCanvas");
+      const wrapper = document.getElementById("gameCanvasWrapper");
+      if (!canvas || !wrapper) return;
+      const ctx = canvas.getContext("2d");
+
+      let runs = 0;
+      let wickets = 0;
+      let ballsBowled = 0;
+      let bestScore = parseInt(localStorage.getItem("dabas_superover_best") || "0", 10);
+      let overHistory = [];
+      let shotMode = "classic";
+      let soundEnabled = true;
+
+      let phase = "ready";
+      let ballX = 0;
+      let ballY = 0;
+      let ballRadius = 8;
+      let ballSpeed = 0;
+      let ballBouncePhase = 0;
+      let batSwingAngle = 0;
+      let batSwinging = false;
+      let resultBanner = "";
+      let resultBannerColor = "#fbbf24";
+      let resultTimer = 0;
+
+      const bestEl = document.getElementById("gameBestDisplay");
+      if (bestEl) bestEl.textContent = bestScore;
+
+      function playTone(freq, duration, type = "sine") {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const actx = new AudioCtx();
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.14, actx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start();
+          osc.stop(actx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function resizeCanvas() {
+        const rect = wrapper.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        if (phase === "ready") resetBallPosition();
+      }
+
+      function resetBallPosition() {
+        ballX = canvas.width * 0.22;
+        ballY = canvas.height * 0.62;
+        ballRadius = 7;
+        batSwingAngle = 0;
+        batSwinging = false;
+      }
+
+      function updateHUD() {
+        document.getElementById("gameScoreDisplay").textContent = `${runs} / ${wickets}`;
+        document.getElementById("gameBallsDisplay").textContent = Math.max(0, 6 - ballsBowled);
+        if (runs > bestScore) {
+          bestScore = runs;
+          localStorage.setItem("dabas_superover_best", String(bestScore));
+          bestEl.textContent = bestScore;
+        }
+        const strip = document.getElementById("overBallsStrip");
+        strip.innerHTML = Array.from({ length: 6 }, (_, i) => {
+          const val = overHistory[i];
+          if (val === undefined) {
+            return `<span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-slate-400 flex items-center justify-center">•</span>`;
+          }
+          let bg = "bg-slate-700 text-white border-slate-500";
+          if (val === "W") bg = "bg-red-600 text-white border-red-400";
+          else if (val === 6) bg = "bg-amber-500 text-slate-950 border-amber-300";
+          else if (val === 4) bg = "bg-emerald-500 text-slate-950 border-emerald-300";
+          return `<span class="w-6 h-6 rounded-full border ${bg} text-[11px] font-black flex items-center justify-center">${val}</span>`;
+        }).join("");
+      }
+
+      function setCommentary(enText, hiText) {
+        document.getElementById("gameCommentary").textContent = currentLang === "hi" ? hiText : enText;
+      }
+
+      function bowlDelivery() {
+        if (ballsBowled >= 6 || wickets >= 2) {
+          resetSuperOver();
+        }
+        if (phase === "bowling") return;
+        resetBallPosition();
+        phase = "bowling";
+        ballSpeed = canvas.width * (0.0085 + Math.random() * 0.0045);
+        ballBouncePhase = 0;
+        setCommentary(
+          "Bowler steams in on Dabas center turf... Watch the hitting zone!",
+          "गेंदबाज़ डाबास सेंटर पिच पर दौड़ता हुआ... हिटिंग ज़ोन पर नज़र रखें!"
+        );
+      }
+
+      function swingBat() {
+        if (phase === "ready" || phase === "gameover") {
+          bowlDelivery();
+          return;
+        }
+        if (batSwinging) return;
+        batSwinging = true;
+        batSwingAngle = -0.9;
+
+        if (phase === "bowling") {
+          const hitZoneCenter = canvas.width * 0.76;
+          const dist = Math.abs(ballX - hitZoneCenter);
+          const sweetSpot = canvas.width * 0.055;
+          const goodSpot = canvas.width * 0.12;
+
+          let outcome = 0;
+          if (dist <= sweetSpot) {
+            outcome = shotMode === "loft" ? 6 : 4;
+            playTone(outcome === 6 ? 660 : 520, 0.22, "triangle");
+            resultBanner = outcome === 6 ? "MASSIVE SIX! 65m+ CLEAR!" : "CRACKING FOUR!";
+            resultBannerColor = outcome === 6 ? "#fbbf24" : "#34d399";
+            setCommentary(
+              outcome === 6 ? "BOOM! Clean over the 65m+ boundary nets for 6!" : "Shot! Pierces the gap for a boundary 4!",
+              outcome === 6 ? "शानदार छक्का! गेंद 65m+ बाउंड्री नेट्स के पार!" : "बेहतरीन चौका! गेंद तेज़ी से बाउंड्री पार!"
+            );
+          } else if (dist <= goodSpot) {
+            if (shotMode === "loft" && Math.random() < 0.35) {
+              outcome = "W";
+              playTone(150, 0.35, "sawtooth");
+              resultBanner = "CAUGHT AT DEEP MID-WICKET!";
+              resultBannerColor = "#f87171";
+              setCommentary("Mistimed lofted shot — caught inside the boundary!", "ऊंचा शॉट ठीक से नहीं लगा — बाउंड्री के अंदर कैच आउट!");
+            } else {
+              outcome = Math.random() < 0.5 ? 2 : 1;
+              playTone(410, 0.14, "sine");
+              resultBanner = outcome === 2 ? "QUICK TWO RUNS!" : "SMART SINGLE!";
+              resultBannerColor = "#93c5fd";
+              setCommentary(`Good placement on the turf for ${outcome} run(s).`, `टर्फ पिच पर अच्छी प्लेसमेंट — ${outcome} रन मिले।`);
+            }
+          } else {
+            if (Math.random() < 0.4) {
+              outcome = "W";
+              playTone(130, 0.4, "sawtooth");
+              resultBanner = "CLEAN BOWLED!";
+              resultBannerColor = "#f87171";
+              setCommentary("Missed completely! Timber disturbed!", "गेंद पूरी तरह चूक गए — क्लीन बोल्ड!");
+            } else {
+              outcome = 0;
+              playTone(220, 0.1, "sine");
+              resultBanner = "DOT BALL!";
+              resultBannerColor = "#cbd5e1";
+              setCommentary("Beaten outside off stump — dot ball.", "ऑफ स्टंप के बाहर बीट हुए — डॉट बॉल।");
+            }
+          }
+
+          recordDeliveryResult(outcome);
+        }
+      }
+
+      function recordDeliveryResult(outcome) {
+        ballsBowled += 1;
+        overHistory.push(outcome);
+        if (outcome === "W") {
+          wickets += 1;
+        } else {
+          runs += outcome;
+        }
+        resultTimer = 55;
+        phase = "result";
+        updateHUD();
+
+        if (ballsBowled >= 6 || wickets >= 2) {
+          phase = "gameover";
+          setTimeout(() => {
+            setCommentary(
+              `Super Over Complete! Final Score: ${runs}/${wickets}. Click "New Super Over" or "Bowl Delivery" to play again!`,
+              `सुपर ओवर समाप्त! कुल स्कोर: ${runs}/${wickets}। दोबारा खेलने के लिए "नया सुपर ओवर" दबाएं!`
+            );
+          }, 900);
+        }
+      }
+
+      function resetSuperOver() {
+        runs = 0;
+        wickets = 0;
+        ballsBowled = 0;
+        overHistory = [];
+        phase = "ready";
+        resultBanner = "";
+        resetBallPosition();
+        updateHUD();
+        setCommentary(
+          'Click "Bowl Delivery" or press SPACE to face the first ball!',
+          'पहली गेंद खेलने के लिए "गेंद फेंकें" पर क्लिक करें!'
+        );
+      }
+
+      function drawScene() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.48);
+        skyGrad.addColorStop(0, "#0284c7");
+        skyGrad.addColorStop(1, "#bae6fd");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h * 0.48);
+
+        ctx.fillStyle = "#065f46";
+        ctx.fillRect(0, h * 0.42, w, h * 0.08);
+
+        ctx.fillStyle = "#059669";
+        ctx.fillRect(0, h * 0.48, w, h * 0.52);
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 8]);
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.51);
+        ctx.lineTo(w, h * 0.51);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, h * 0.62);
+        ctx.lineTo(w * 0.86, h * 0.62);
+        ctx.lineTo(w * 0.92, h * 0.88);
+        ctx.lineTo(w * 0.08, h * 0.88);
+        ctx.closePath();
+        ctx.fill();
+
+        const hzX = w * 0.76;
+        ctx.fillStyle = "rgba(16, 185, 129, 0.28)";
+        ctx.fillRect(hzX - w * 0.055, h * 0.62, w * 0.11, h * 0.26);
+        ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(hzX - w * 0.055, h * 0.62, w * 0.11, h * 0.26);
+
+        ctx.fillStyle = "#f8fafc";
+        [0, 6, 12].forEach(offset => {
+          ctx.fillRect(w * 0.16 + offset, h * 0.66, 3, 28);
+          ctx.fillRect(w * 0.82 + offset, h * 0.66, 3, 28);
+        });
+
+        const batX = w * 0.78;
+        const batY = h * 0.66;
+        ctx.save();
+        ctx.translate(batX, batY);
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.arc(0, -18, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(-8, -8, 16, 26);
+        ctx.rotate(batSwingAngle);
+        ctx.fillStyle = "#d97706";
+        ctx.fillRect(-3, 4, 7, 32);
+        ctx.restore();
+
+        if (phase === "bowling") {
+          ballX += ballSpeed;
+          ballBouncePhase += 0.14;
+          const bounceOffset = Math.abs(Math.sin(ballBouncePhase)) * 18;
+          ballY = h * 0.76 - bounceOffset;
+          ballRadius = 6 + (ballX / w) * 4.5;
+
+          if (ballX > w * 0.85) {
+            recordDeliveryResult(0);
+            resultBanner = "KEEPER COLLECTS • DOT BALL";
+            resultBannerColor = "#cbd5e1";
+            setCommentary("Left alone to the keeper — dot ball.", "कीपर के दस्तानों में गई गेंद — डॉट बॉल।");
+          }
+        } else if (phase === "result") {
+          ballX += ballSpeed * 1.1;
+          ballY -= 3.5;
+        }
+
+        if (batSwinging) {
+          batSwingAngle += 0.22;
+          if (batSwingAngle >= 1.1) {
+            batSwinging = false;
+            batSwingAngle = 0;
+          }
+        }
+
+        ctx.fillStyle = "#b91c1c";
+        ctx.beginPath();
+        ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        if (resultTimer > 0 && resultBanner) {
+          resultTimer -= 1;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+          ctx.fillRect(w * 0.22, h * 0.22, w * 0.56, 44);
+          ctx.fillStyle = resultBannerColor;
+          ctx.font = "900 15px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(resultBanner, w * 0.5, h * 0.22 + 27);
+        }
+
+        requestAnimationFrame(drawScene);
+      }
+
+      document.getElementById("bowlBtn").addEventListener("click", bowlDelivery);
+      document.getElementById("swingBtn").addEventListener("click", swingBat);
+      document.getElementById("resetGameBtn").addEventListener("click", resetSuperOver);
+      canvas.addEventListener("click", () => {
+        if (phase === "bowling") swingBat();
+        else bowlDelivery();
+      });
+
+      document.getElementById("shotNormalBtn").addEventListener("click", (e) => {
+        shotMode = "classic";
+        e.target.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-600 text-white cursor-pointer";
+        document.getElementById("shotLoftBtn").className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-slate-300 hover:text-white cursor-pointer";
+      });
+
+      document.getElementById("shotLoftBtn").addEventListener("click", (e) => {
+        shotMode = "loft";
+        e.target.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 cursor-pointer";
+        document.getElementById("shotNormalBtn").className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-slate-300 hover:text-white cursor-pointer";
+      });
+
+      document.getElementById("gameSoundToggle").addEventListener("click", (e) => {
+        soundEnabled = !soundEnabled;
+        e.target.textContent = soundEnabled ? "🔊 SFX" : "🔇 MUTE";
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          const rect = wrapper.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            e.preventDefault();
+            if (phase === "bowling") swingBat();
+            else bowlDelivery();
+          }
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("load", () => {
+        resizeCanvas();
+        updateHUD();
+        drawScene();
+      });
+      resizeCanvas();
+      updateHUD();
+    })();
+
+    // ---------------------------------------------------------
+    // 7. DUAL LEAD DISPATCH (WHATSAPP + EMAIL) & TARIFF ESTIMATOR
+    // ---------------------------------------------------------
+    const OWNER_WHATSAPP = "918700117345";
+    const OWNER_EMAIL = "chaudharysagar865@gmail.com";
+
+    const leadTypeSelect = document.getElementById("leadType");
+    const liveEstimateValue = document.getElementById("liveEstimateValue");
+    const leadDateInput = document.getElementById("leadDate");
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    leadDateInput.value = tomorrow.toISOString().split("T")[0];
+
+    function updateTariffEstimate() {
+      const val = leadTypeSelect.value;
+      if (val.includes("2,000")) {
+        liveEstimateValue.textContent = currentLang === "hi"
+          ? "₹2,000 प्रति टीम (व्यक्तिगत T20 लेदर मैच)"
+          : "₹2,000 per team (Individual T20 Leather)";
+      } else if (val.includes("Tournament")) {
+        liveEstimateValue.textContent = currentLang === "hi"
+          ? "कस्टम टूर्नामेंट शुल्क (ऑर्गनाइज़र और दिनों के अनुसार)"
+          : "Custom Tournament Tariff (Depends on Organizer & Format)";
+      } else if (val.includes("Academy")) {
+        liveEstimateValue.textContent = currentLang === "hi"
+          ? "पहला ट्रायल सेशन निःशुल्क (Free Trial)"
+          : "First Trial Session Free • Monthly Batch Fee on Enquiry";
+      } else {
+        liveEstimateValue.textContent = currentLang === "hi"
+          ? "डे-टाइम टेनिस बॉल स्लॉट रेट के लिए संपर्क करें"
+          : "Daytime Tennis Ball Match Rate on Request";
+      }
+    }
+
+    leadTypeSelect.addEventListener("change", updateTariffEstimate);
+
+    function selectBookingPackage(packageValue) {
+      leadTypeSelect.value = packageValue;
+      updateTariffEstimate();
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("leadName").focus();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 4000);
+    }
+
+    function buildFormattedInquiry() {
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const category = leadTypeSelect.value;
+      const team = document.getElementById("leadTeam").value.trim() || "Not specified";
+      const date = document.getElementById("leadDate").value || "Flexible";
+      const slot = document.getElementById("leadSlot").value;
+      const notes = document.getElementById("leadNotes").value.trim() || "None";
+
+      if (!name || !phone) {
+        showToast(
+          currentLang === "hi"
+            ? "कृपया अपना नाम और मोबाइल नंबर दर्ज करें।"
+            : "Please enter your Name and Mobile Number first."
+        );
+        return null;
+      }
+
+      return [
+        "Hello Sagar Chaudhary (Dabas Cricket Stadium),",
+        "I would like to book / enquire:",
+        `• Name: ${name}`,
+        `• Contact: ${phone}`,
+        `• Category: ${category}`,
+        `• Team / Player: ${team}`,
+        `• Preferred Date: ${date}`,
+        `• Daytime Slot: ${slot}`,
+        `• Notes: ${notes}`
+      ].join("\n");
+    }
+
+    document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
+      const message = buildFormattedInquiry();
+      if (!message) return;
+      const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showToast(
+        currentLang === "hi"
+          ? "WhatsApp पर बुकिंग संदेश खोला जा रहा है..."
+          : "Opening WhatsApp with your booking details..."
+      );
+    });
+
+    document.getElementById("sendEmailBtn").addEventListener("click", () => {
+      const message = buildFormattedInquiry();
+      if (!message) return;
+      const subject = `Dabas Cricket Stadium Inquiry - ${leadTypeSelect.value}`;
+      const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      window.location.href = mailtoUrl;
+      showToast(
+        currentLang === "hi"
+          ? "ईमेल ऐप खोला जा रहा है (chaudharysagar865@gmail.com)..."
+          : "Opening your Email app to send to chaudharysagar865@gmail.com..."
+      );
+    });
+
+    document.getElementById("copyInquiryBtn").addEventListener("click", () => {
+      const message = buildFormattedInquiry();
+      if (!message) return;
+      const tempTextarea = document.createElement("textarea");
+      tempTextarea.value = message;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempTextarea);
+      showToast(
+        currentLang === "hi"
+          ? "बुकिंग संदेश कॉपी हो गया है!"
+          : "Inquiry text copied to clipboard!"
+      );
+    });
+
+    // Initialize Visitor Counter, Language & CricHeroes Feed
+    initVisitorCounter();
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
